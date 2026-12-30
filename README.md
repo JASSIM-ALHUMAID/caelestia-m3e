@@ -23,6 +23,10 @@ Caelestia wallpaper / mode ─▶ ~/.local/state/caelestia/scheme.json
 - **Install time:** `install.sh` renders `colors.css` from the current
   `$XDG_STATE_HOME/caelestia/scheme.json` (default `~/.local/state/caelestia/scheme.json`).
   This works even without the mod's script.
+- **Caelestia forks work unchanged** as long as they keep that state path and format.
+  [Novae](https://github.com/novae-dots/shell) is verified: its `ConfigPaths::stateDir()`
+  still resolves to `.../caelestia` and `toJson` writes the same `name` / `flavour` /
+  `mode` / `colours` scheme, so `scheme.json` from Novae is read as-is.
 - **Live:** with the mod's script allowed, `m3e.uc.js` watches `scheme.json` and reloads the
   palette within a few seconds of a wallpaper or light/dark switch — in the browser UI,
   `about:` pages and text selection on websites. No restart needed.
@@ -42,7 +46,7 @@ palette.
 | | |
 |---|---|
 | **Zen Browser** with **[Sine](https://github.com/CosmoCreeper/Sine)** | loads the mod, its preferences and its script |
-| **[Caelestia](https://github.com/caelestia-dots)** | writes `scheme.json` for live colours (Linux / Wayland) |
+| **[Caelestia](https://github.com/caelestia-dots)** or a compatible fork ([Novae](https://github.com/novae-dots/shell), …) | writes `scheme.json` for live colours (Linux / Wayland) |
 | **matugen** ≥ 4, optional | only without Caelestia, or with `--matugen` / `m3e.colour-source = matugen` |
 | **Google Sans Flex** (variable) | installed for you by the installer if missing (SIL OFL 1.1) |
 | `bash`, `python3`, `fontconfig`, `curl` | for `install.sh` (`curl` only to fetch the font) |

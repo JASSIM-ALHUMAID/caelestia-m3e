@@ -13,6 +13,8 @@ based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tin
   and light/dark `mode` live. No matugen, Quickshell or template setup is needed. Caelestia's
   camelCase roles map onto the mod's M3 roles; its three missing roles fall back
   (`surfaceVariant` → `surfaceContainerHighest`, `shadow`/`scrim` → `#000000`).
+  Verified against [Novae](https://github.com/novae-dots/shell), a Caelestia fork: it keeps
+  `ConfigPaths::stateDir()` at `.../caelestia` and writes the same `scheme.json` format.
 - **`tools/caelestia_to_css.py`:** renders the static `colors.css` from `scheme.json`
   (atomic write, clear errors, `--scheme` / `--output`). `install.sh` runs it at install
   time so colours also work before the mod's script is allowed. `m3e.uc.js` performs the

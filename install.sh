@@ -157,7 +157,7 @@ mods_dir="$profile/chrome/sine-mods"
 mkdir -p "$mods_dir"
 target="$mods_dir/$MOD_ID"
 
-if pgrep -x zen >/dev/null || pgrep -f '/zen/zen$' >/dev/null; then
+if pgrep -x zen >/dev/null || pgrep -x zen-bin >/dev/null || pgrep -f '/zen/zen$' >/dev/null; then
     echo "warning: Zen is running; Sine may overwrite mods.json. Close Zen and run again." >&2
 fi
 
@@ -300,7 +300,7 @@ neutralise() {  # keep a backup, leave a note instead of rules that make pages t
 }
 
 if ((glass)); then
-    if pgrep -f '/zen/zen$' >/dev/null || pgrep -x zen >/dev/null; then
+    if pgrep -f '/zen/zen$' >/dev/null || pgrep -x zen >/dev/null || pgrep -x zen-bin >/dev/null; then
         die "close Zen first: it rewrites prefs.js on exit"
     fi
     cp "$profile/prefs.js" "$profile/prefs.js.bak-zen-m3e"
