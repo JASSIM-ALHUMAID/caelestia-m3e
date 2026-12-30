@@ -4,9 +4,19 @@
   "description": "Material 3 Expressive for Zen, driven live by Caelestia's colour scheme (scheme.json, light/dark): Google Sans Flex, shape morphs, spring motion, sidebar, floating search, find bar, menus, panels and Little Zen. Fork of zen-m3e with matugen, Quickshell and built-in palettes still available.",
   "homepage": "https://github.com/JASSIM-ALHUMAID/caelestia-m3e",
   "author": "P3DROVFX (zen-m3e); Caelestia fork by JASSIM-ALHUMAID",
-  "version": "1.4.0",
-  "tags": ["Theme", "Material", "Material 3", "Expressive", "Caelestia", "Matugen", "Animations"],
-  "fork": ["zen"],
+  "version": "1.5.0",
+  "tags": [
+    "Theme",
+    "Material",
+    "Material 3",
+    "Expressive",
+    "Caelestia",
+    "Matugen",
+    "Animations"
+  ],
+  "fork": [
+    "zen"
+  ],
   "style": {
     "chrome": "chrome.css",
     "content": ""
@@ -15,7 +25,9 @@
     "m3e.uc.js": {
       "name": "Caelestia M3 Expressive",
       "description": "Live Caelestia / matugen palette, light/dark scheme, search categories, popup motion and the translations swap button.",
-      "include": ["chrome://browser/content/browser.xhtml"]
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
     }
   },
   "preferences": "preferences.json",

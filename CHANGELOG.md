@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 — 2026-12-30
+## 1.5.0 — 2026-12-31
 
 **Caelestia fork.** [JASSIM-ALHUMAID/caelestia-m3e](https://github.com/JASSIM-ALHUMAID/caelestia-m3e),
 based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tint changes
