@@ -48,10 +48,12 @@ settings if you want the overlay back.
 
 **Opening a window stays empty:** if the restored session starts on an empty New Tab, the
 window stays on that empty page and the sidebar URL/search field (and the stray extension
-strip beside it) is hidden, so no "Search…" field greets you. As soon as you click, press a
-key, scroll, or a real tab/page is selected, the normal URL bar returns. This needs the
-mod's script and is controlled by `m3e.dismiss-startup-urlbar` (on by default); it is
-inactive when a floating-search behaviour is chosen.
+strip beside it) is hidden, so no "Search…" field greets you. Start typing and the URL bar
+opens focused with your text; clicking, scrolling, a URL-bar shortcut (Ctrl/Cmd+L, Ctrl+K,
+Alt+D, F6), or a real tab/page selected brings the normal URL bar back. Non-typing keys
+(Shift, Escape, arrows, …) leave the empty page alone. This needs the mod's script and is
+controlled by `m3e.dismiss-startup-urlbar` (on by default); it is inactive when a
+floating-search behaviour is chosen.
 
 ## Requirements
 

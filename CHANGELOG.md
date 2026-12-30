@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.3 — 2026-12-31
+
+### Changed
+
+- **Typing at startup goes straight to the URL bar:** while the window is in the empty
+  startup state, a printable key press now reveals the URL bar, focuses it and keeps the
+  typed character (`gURLBar.search(key)`), instead of only showing an unfocused field and
+  swallowing the key. URL-bar shortcuts (Ctrl/Cmd+L, Ctrl/Cmd+K, Alt+D, F6) reveal it and
+  let the browser focus it; other keys (Shift, Escape, arrows, …) leave the empty page
+  untouched. Any trusted key press ends the startup URL-bar focus guard so it can't blur
+  the bar again. Pointer clicks/wheel still reveal the docked bar normally.
+
 ## 1.5.2 — 2026-12-31
 
 ### Fixed

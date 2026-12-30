@@ -1327,19 +1327,40 @@ ${pageRules}`;
     const started = Date.now();
     let done = false;
     let poll = 0;
-    const events = ["pointerdown", "mousedown", "keydown", "touchstart", "wheel"];
+    const pointerEvents = ["pointerdown", "mousedown", "touchstart", "wheel"];
     const stop = () => {
       if (done) return;
       done = true;
       clearTimeout(poll);
       root.removeAttribute(attr);
-      for (const type of events) window.removeEventListener(type, onUser, true);
+      for (const type of pointerEvents) window.removeEventListener(type, onPointer, true);
+      window.removeEventListener("keydown", onKey, true);
       gBrowser.tabContainer.removeEventListener("TabSelect", onSelect);
       window.removeEventListener("unload", stop);
     };
-    // Any real user input ends the empty startup shield; synthetic events do not.
-    const onUser = (e) => {
+    // A real click/touch/wheel ends the empty startup shield; synthetic events do not.
+    const onPointer = (e) => {
       if (e.isTrusted) stop();
+    };
+    // Typing at startup should go where it would go on a normal new tab: open the URL bar,
+    // focus it and keep the typed character. Only actual typing keys (and the shortcuts
+    // that open the URL bar: Ctrl/Cmd+L/K, Alt+D, F6) leave the empty state; stray
+    // Shift/Escape/arrow presses keep the window empty. Synthetic events are ignored.
+    const onKey = (e) => {
+      if (!e.isTrusted || done) return;
+      const printable = e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+      const shortcut = ((e.ctrlKey || e.metaKey) && ["l", "k"].includes(e.key.toLowerCase())) ||
+        e.key === "F6" || (e.altKey && e.key.toLowerCase() === "d");
+      if (!printable && !shortcut) return;
+      stop();
+      if (printable) {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          gURLBar.focus();
+          gURLBar.search(e.key);
+        } catch {}
+      }
     };
     // Once startup has settled on the empty tab, only a different (real) tab ends it.
     const onSelect = () => {
@@ -1370,7 +1391,8 @@ ${pageRules}`;
       }
       poll = setTimeout(tick, 100);
     };
-    for (const type of events) window.addEventListener(type, onUser, { capture: true, passive: true });
+    for (const type of pointerEvents) window.addEventListener(type, onPointer, { capture: true, passive: true });
+    window.addEventListener("keydown", onKey, { capture: true, passive: false });
     window.addEventListener("unload", stop, { once: true });
     poll = setTimeout(tick, 0);
   }
@@ -1408,8 +1430,7 @@ ${pageRules}`;
       if (e.isTrusted && inUrlbar(e.target)) stop();
     };
     const onKey = (e) => {
-      if (!e.isTrusted) return;
-      if (inUrlbar(e.target) || e.ctrlKey || e.metaKey || e.altKey || e.key === "F6") stop();
+      if (e.isTrusted) stop();
     };
     const tick = () => {
       poll = 0;
