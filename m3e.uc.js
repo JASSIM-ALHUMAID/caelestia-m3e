@@ -1,12 +1,14 @@
-// M3 Expressive for Zen — optional runtime helper.
+// Caelestia M3 Expressive for Zen — optional runtime helper.
+// Fork of zen-m3e (https://github.com/P3DROVFX/zen-m3e).
 //
-// The theme works without this script: matugen writes colors.css next to chrome.css
-// and the scheme is chosen in CSS. The script adds:
+// The theme works without this script: colors.css next to chrome.css (rendered from
+// Caelestia's scheme.json by install.sh, or written by matugen) and the scheme chosen in
+// CSS. The script adds:
 //  * Floating search: localised sections, last visit dates, clear and slide-out.
-//  * Live palette: when colors.css (matugen) or quickshell's colors.json (built-in /
-//    custom JSON themes, overrides, intense boost) changes, it is loaded into the window
-//    as an author sheet at once, instead of on the next restart. A stat every few seconds,
-//    skipped while the window is hidden.
+//  * Live palette: when Caelestia's scheme.json, colors.css (matugen) or quickshell's
+//    colors.json (built-in / custom JSON themes, overrides, intense boost) changes, it is
+//    loaded into the window as an author sheet at once, instead of on the next restart.
+//    A stat every few seconds, skipped while the window is hidden.
 //  * Browser pages: about: pages and selected text everywhere take the window's palette,
 //    light/dark and glass (content.css), live.
 //  * Picker: palettes (presets, your own, or from a colour), light/dark and corners.
@@ -28,6 +30,8 @@
 
   const isWindows = Services.appinfo.OS === "WINNT";
   const PREF_PATH = "m3e.colors-path";
+  const PREF_CAELESTIA_PATH = "m3e.caelestia-path";
+  const PREF_SOURCE = "m3e.colour-source";
   const POLL_MS = 2500;
 
   const utils = window.windowUtils;
@@ -56,10 +60,10 @@
 
   function defaultCssPath() {
     const chrome = Services.dirsvc.get("UChrm", Ci.nsIFile).path;
-    return PathUtils.join(chrome, "sine-mods", "m3-expressive", "colors.css");
+    return PathUtils.join(chrome, "sine-mods", "caelestia-m3e", "colors.css");
   }
 
-  function shellJsonPath() {
+  function stateHome(...parts) {
     let state = "";
     try {
       state = Services.env.get("XDG_STATE_HOME").trim();
@@ -67,7 +71,25 @@
     if (!state) {
       state = PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, ".local", "state");
     }
-    return PathUtils.join(state, "quickshell", "user", "generated", "colors.json");
+    return PathUtils.join(state, ...parts);
+  }
+
+  function shellJsonPath() {
+    return stateHome("quickshell", "user", "generated", "colors.json");
+  }
+
+  // Caelestia writes its current scheme (colours + mode) here on wallpaper / mode changes.
+  function caelestiaSchemePath() {
+    let pref = "";
+    try {
+      pref = Services.prefs.getStringPref(PREF_CAELESTIA_PATH, "").trim();
+    } catch {}
+    if (pref) {
+      return /^~[\\/]/.test(pref)
+        ? PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, pref.slice(2))
+        : pref;
+    }
+    return stateHome("caelestia", "scheme.json");
   }
 
   async function statFile(path) {
@@ -92,6 +114,16 @@
       const info = await statFile(path);
       return info ? { ...info, isJson: /\.json$/i.test(path), isDefaultCss: false } : null;
     }
+    let source = "auto";
+    try {
+      source = Services.prefs.getStringPref(PREF_SOURCE, "auto");
+    } catch {}
+    // Caelestia first (unless the user asked for matugen / Quickshell only).
+    if (source !== "matugen") {
+      const caelestia = await statFile(caelestiaSchemePath());
+      if (caelestia) return { ...caelestia, isJson: true, isDefaultCss: false };
+      if (source === "caelestia") return null;
+    }
     const [cssInfo, jsonInfo] = await Promise.all([
       statFile(defaultCssPath()),
       isWindows ? null : statFile(shellJsonPath()),
@@ -114,6 +146,101 @@
     const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
     return (Math.max(r, g, b) + Math.min(r, g, b)) / 510 < 0.5;
   }
+
+  // --- caelestia palette ---
+  // Caelestia's scheme.json is { name, flavour, mode, colours: { primary: "9bd0cc", … } }
+  // with camelCase keys and no leading '#'. It only carries the active mode, so both the
+  // light and dark role sets receive its colours and --m3e-scheme carries its mode.
+  // Mirrors tools/caelestia_to_css.py (the installer's initial colors.css): keep in sync.
+  const CAELESTIA_FALLBACKS = {
+    primary: ["secondary", "tertiary"],
+    on_primary: ["on_surface", "surface"],
+    primary_container: ["surface_container_high", "surface_container", "primary"],
+    on_primary_container: ["on_surface", "on_primary"],
+    primary_fixed: ["primary"],
+    primary_fixed_dim: ["primary"],
+    on_primary_fixed: ["on_primary", "on_primary_container"],
+    on_primary_fixed_variant: ["on_primary_container", "on_primary"],
+    secondary: ["primary"],
+    on_secondary: ["on_primary", "on_surface", "surface"],
+    secondary_container: ["surface_container_high", "surface_container", "secondary"],
+    on_secondary_container: ["on_surface", "on_secondary"],
+    tertiary: ["primary", "secondary"],
+    on_tertiary: ["on_primary", "on_surface", "surface"],
+    tertiary_container: ["surface_container_high", "surface_container", "tertiary"],
+    on_tertiary_container: ["on_surface", "on_tertiary"],
+    error: ["#ba1a1a"],
+    on_error: ["#ffffff"],
+    error_container: ["#ffdad6"],
+    on_error_container: ["#410002"],
+    background: ["surface"],
+    on_background: ["on_surface"],
+    surface_dim: ["surface"],
+    surface_bright: ["surface"],
+    surface_container_lowest: ["surfaceContainerLowest", "surface_container"],
+    surface_container_low: ["surfaceContainerLow", "surface_container"],
+    surface_container: ["surface"],
+    surface_container_high: ["surfaceContainerHigh", "surface_container"],
+    surface_container_highest: ["surfaceContainerHighest", "surface_container"],
+    on_surface: ["on_background"],
+    surface_variant: ["surfaceContainerHighest", "surfaceContainerHigh", "surfaceContainer", "surface"],
+    on_surface_variant: ["on_surface"],
+    outline: ["outlineVariant", "onSurfaceVariant", "on_surface"],
+    outline_variant: ["outline", "onSurfaceVariant", "on_surface"],
+    inverse_surface: ["onSurface", "on_surface"],
+    inverse_on_surface: ["surface"],
+    inverse_primary: ["primary"],
+    shadow: ["#000000"],
+    scrim: ["#000000"],
+  };
+
+  const caelestiaCamel = (role) => role.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+  const CAELESTIA_HEX_RE = /^#?[0-9a-f]{6}$/i;
+
+  function caelestiaHex(value) {
+    if (typeof value !== "string") return "";
+    const text = value.trim();
+    if (!CAELESTIA_HEX_RE.test(text)) return "";
+    return (text.startsWith("#") ? text : "#" + text).toLowerCase();
+  }
+
+  function caelestiaRole(colours, role) {
+    let value = caelestiaHex(colours[caelestiaCamel(role)]);
+    if (value) return value;
+    for (const alt of CAELESTIA_FALLBACKS[role] || []) {
+      if (alt.startsWith("#")) return alt;
+      value = caelestiaHex(colours[caelestiaCamel(alt)]);
+      if (value) return value;
+    }
+    return "";
+  }
+
+  function cssFromCaelestia(text) {
+    const data = JSON.parse(text);
+    const colours = data && typeof data === "object" ? data.colours : null;
+    if (!colours || typeof colours !== "object" || Array.isArray(colours)) return "";
+    if (!caelestiaRole(colours, "primary")) return "";
+    let mode = data.mode === "light" || data.mode === "dark" ? data.mode : "";
+    if (!mode) {
+      const bg = caelestiaRole(colours, "surface") || caelestiaRole(colours, "background");
+      mode = !bg || isDarkHex(bg) ? "dark" : "light";
+    }
+    const lines = [":root {", `  --m3e-scheme: ${mode};`];
+    let count = 0;
+    for (const role of COLOR_ROLES) {
+      const val = caelestiaRole(colours, role);
+      if (!val) continue;
+      const cssRole = role.replaceAll("_", "-");
+      lines.push(`  --m3-light-${cssRole}: ${val};`);
+      lines.push(`  --m3-dark-${cssRole}: ${val};`);
+      lines.push(`  --m3-${cssRole}: ${val};`);
+      count++;
+    }
+    if (!count) return "";
+    lines.push("}");
+    return lines.join("\n");
+  }
+  // --- end caelestia palette ---
 
   function cssFromJson(text) {
     const data = JSON.parse(text);
@@ -634,7 +761,16 @@
       }
 
       const raw = await IOUtils.readUTF8(src.path);
-      const css = src.isJson ? cssFromJson(raw) : raw;
+      let css = raw;
+      if (src.isJson) {
+        let data = null;
+        try {
+          data = JSON.parse(raw);
+        } catch {}
+        css = data && typeof data === "object" && data.colours && typeof data.colours === "object"
+          ? cssFromCaelestia(raw)
+          : cssFromJson(raw);
+      }
       if (!css) return;
 
       loadPalette(css, utils.AUTHOR_SHEET);
@@ -1194,10 +1330,14 @@ ${pageRules}`;
     }
     setTimeout(queueFolders, 1500);
     Services.prefs.addObserver(PREF_PATH, prefObserver);
+    Services.prefs.addObserver(PREF_SOURCE, prefObserver);
+    Services.prefs.addObserver(PREF_CAELESTIA_PATH, prefObserver);
     Services.prefs.addObserver("m3e.show-sidebar-scrollbar", onTabsChanged);
     window.addEventListener("unload", () => {
       clearTimeout(timer);
       Services.prefs.removeObserver(PREF_PATH, prefObserver);
+      Services.prefs.removeObserver(PREF_SOURCE, prefObserver);
+      Services.prefs.removeObserver(PREF_CAELESTIA_PATH, prefObserver);
       Services.prefs.removeObserver("m3e.show-sidebar-scrollbar", onTabsChanged);
       if (![...Services.wm.getEnumerator("navigator:browser")].some((w) => w !== window)) dropPageSheet(pageSheet);
     }, { once: true });

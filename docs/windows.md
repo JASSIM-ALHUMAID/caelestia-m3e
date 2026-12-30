@@ -25,9 +25,9 @@ pass the exact profile directory, replacing the example below.
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -ProfilePath 'D:\Zen Profiles\Work'
 ```
 
-Files go into `<profile>\chrome\sine-mods\m3-expressive`. Sine's `mods.json` registers
+Files go into `<profile>\chrome\sine-mods\caelestia-m3e`. Sine's `mods.json` registers
 the copy as a local mod. The installer leaves `user.js`, other chrome rules and Windows
-settings alone, and `prefs.js` too unless you pass `-EnableScript`. Start Zen and open **Settings → Sine → M3 Expressive**.
+settings alone, and `prefs.js` too unless you pass `-EnableScript`. Start Zen and open **Settings → Sine → Caelestia M3 Expressive**.
 Disable conflicting themes such as SuperPins, MatugenZen and Transparent Zen.
 
 **Script.** The palette picker, live palette reload, folder previews, album art and
@@ -36,12 +36,15 @@ from local mods, including other installed mods. If you trust them all, set it t
 in `about:config` and restart Zen, or run the installer with `-EnableScript`. The CSS
 also works on its own.
 
+Caelestia is Linux-only: on Windows the mod uses matugen colours (`-Source`) or the
+built-in palettes and the palette picker.
+
 ## Colours and corners
 
 With the script on, open the app menu and choose **Palettes and corners**. Pick a palette,
 create one from a colour, or import or paste JSON; choose light or dark; drag *Corners*.
 Everything applies at once. Without the script, **Corner radius of every component** in
-**Sine → M3 Expressive** still works.
+**Sine → Caelestia M3 Expressive** still works.
 
 Your own palettes are JSON files in `<profile>\chrome\m3e-palettes`; updates don't touch
 them. See [the format](../README.md#palettes-and-corners).
@@ -54,7 +57,7 @@ Animation effects**: Zen and this mod follow it.
 1. Turn on **Windows Settings → Personalization → Colors → Transparency effects**.
 2. In **Zen Settings → Appearance → Window backdrop**, select **Mica**, **Mica Alt**
    or **Acrylic**, when available.
-3. In **Sine → M3 Expressive**, enable **Show the Windows 11 backdrop**. Start with
+3. In **Sine → Caelestia M3 Expressive**, enable **Show the Windows 11 backdrop**. Start with
    **Medium** tint. Try **Light** to expose more of the material.
 
 [Mica](https://learn.microsoft.com/en-us/windows/apps/design/style/mica) picks up the

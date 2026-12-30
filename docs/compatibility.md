@@ -16,7 +16,8 @@ a Windows test.
 |---|---|---|
 | Zen Browser + **Sine** | loads the mod, its preferences and its script | nothing works |
 | A recent Zen (1.25-era markup) | selectors target Zen's DOM, which changes between releases | parts can break after a Zen update |
-| **matugen** (tested 4.1) | writes `colors.css` from your wallpaper | a built-in amber palette is used |
+| **Caelestia** (scheme at `~/.local/state/caelestia/scheme.json`) | live palette and light/dark mode for `colors.css` | set `m3e.colour-source` to matugen, or use a matugen palette / the picker; otherwise the built-in amber palette is used |
+| **matugen** (tested 4.1), optional in this fork | writes `colors.css` from your wallpaper when Caelestia is absent or `--matugen` is used | a built-in amber palette is used |
 | **Google Sans Flex**, variable | the expressive width/weight axes | fetched by the installer; with `--no-font-download` or offline: system font, plain weights |
 | `sine.allow-unsafe-js = true` (local installs) | runs `m3e.uc.js` | see "Without the script" below |
 

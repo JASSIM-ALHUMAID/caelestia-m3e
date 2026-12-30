@@ -1,223 +1,185 @@
-# <img src="assets/logo/zen-m3e-orange-squircle.svg" width="40" alt=""> zen-m3e
+# Caelestia M3 Expressive for Zen
 
-![zen-m3e, Material 3 Expressive for Zen: a full browser window with folders, spaces and playing media, and the list of what the mod covers](assets/hero-banner.jpg)
+**Material 3 Expressive for [Zen Browser](https://zen-browser.app), driving its colours from
+[Caelestia](https://github.com/caelestia-dots)'s live colour scheme** — as a
+[Sine](https://github.com/CosmoCreeper/Sine) mod.
 
-**[Latest release](https://github.com/P3DROVFX/zen-m3e/releases/latest)** · [Install](#install) · [Changelog](CHANGELOG.md)
+This is a fork of **[P3DROVFX/zen-m3e](https://github.com/P3DROVFX/zen-m3e)**. The M3 Expressive
+interface is upstream's; the fork swaps the colour source to Caelestia's `scheme.json`
+(light/dark included), so Zen follows your Caelestia wallpaper and mode without matugen or
+any template setup. matugen / Quickshell colours and the built-in palette picker remain
+available as alternatives.
 
-**Material 3 Expressive for [Zen Browser](https://zen-browser.app)**, as a
-[Sine](https://github.com/CosmoCreeper/Sine) mod. Colours come live from
-**[matugen](https://github.com/InioX/matugen)** (light and dark), type is
-**Google Sans Flex** with its variable axes, shapes morph instead of spinning, motion uses
-the M3E spring curves. Optional **glass** uses compositor blur on Linux or Zen's native
-Windows 11 backdrop. Pages and video stay opaque by default.
+## How colours work
 
-It is the browser half of the design language of
-[ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) (an illogical-impulse Quickshell
-shell for Hyprland). Quickshell is optional on Linux and unused on Windows.
+```
+Caelestia wallpaper / mode ─▶ ~/.local/state/caelestia/scheme.json
+                                  │
+        install.sh ─▶ tools/caelestia_to_css.py ─▶ sine-mods/caelestia-m3e/colors.css
+                                  │
+        m3e.uc.js (live, optional) ┘   reads scheme.json every few seconds while Zen runs
+```
 
----
+- **Install time:** `install.sh` renders `colors.css` from the current
+  `$XDG_STATE_HOME/caelestia/scheme.json` (default `~/.local/state/caelestia/scheme.json`).
+  This works even without the mod's script.
+- **Live:** with the mod's script allowed, `m3e.uc.js` watches `scheme.json` and reloads the
+  palette within a few seconds of a wallpaper or light/dark switch — in the browser UI,
+  `about:` pages and text selection on websites. No restart needed.
+- **Caelestia writes one mode at a time**, so both the mod's light and dark role sets receive
+  that scheme's colours and `--m3e-scheme` carries Caelestia's `mode` (dark or light).
+- **Fallbacks:** Caelestia has no `surfaceVariant`, `shadow` or `scrim`; the first maps to
+  `surfaceContainerHighest`, the others are `#000000`. Missing roles borrow from related
+  ones (see `tools/caelestia_to_css.py` / `CAELESTIA_FALLBACKS` in `m3e.uc.js`).
 
-## What it themes
-
-- **Sidebar, reorganised** so your tabs start high: URL field · essentials · dashed
-  *New tab* chip · **PINNED** (pinned tabs and folders as rows — a closed folder is one row
-  with a favicon preview and a count) · **TABS**. Every list is a grouped shape whose
-  current row becomes a primary pill while its neighbours round towards it. The current
-  space is a chip in the foot that expands with its name. Lists fade at their edges
-  instead of drawing lines. Compact mode floats the sidebar inside the window edge and blurs the page under it. A collapsed
-  (icons-only) variant keeps every icon centred.
-- **Search overlay** — a single field slides down from the top. Typing expands the
-  sheet with localised section headings, two-line links, relative history dates and
-  native tab actions. Clear the query to collapse it or press Escape to slide it away.
-- **Menus and the app menu** in the shell's style: separate rounded rows, icons in
-  circular badges (Zen's icon set mapped onto context menus), M3 checkboxes and radios.
-- **Ctrl+Tab switcher** — the tabs as cards on a large sheet: thumbnail, favicon badge and
-  title; the tab you're switching to fills with primary and its thumbnail rounds in.
-- **Site panel** (extensions popover), **Library**, **Little Zen** (quick-lookup window), **top-right find popup**,
-  **status panel**, **toasts**, **tooltips**.
-- **Translations panel** — the language pair as two pills ("From ⌄" over the language)
-  around a cookie-shaped swap button; dashed *Cancel*, primary *Translate*.
-- **Media player** like Android's: album art under a scrim, a big play/pause (rounded
-  square ↔ circle), wavy progress; contracted by default, full on hover.
-- **Browser pages** — Settings, Add-ons, `about:config` and most other `about:` pages use the
-  palette, light/dark mode and glass; selected text follows the primary colour, on websites too.
-- **Motion** — springs on shape and position, selection pops, folders dealing in,
-  context menus growing out of the click;
-  nothing loops; reduced motion honoured. **No shadows**: surfaces separate by tone.
-
-## What's new
-
-[![zen-m3e 1.3.2 — Material 3 Expressive for Zen Browser](assets/releases/zen-m3e-1.3.2.png)](https://github.com/P3DROVFX/zen-m3e/releases/tag/v1.3.2)
+Colour source order (`m3e.colour-source = auto`, the default): the palette picker
+(`m3e.palette`) or a manual `m3e.colors-path` override first, then **Caelestia's
+`scheme.json`**, then Quickshell's `colors.json` / matugen's `colors.css`, then the built-in
+palette.
 
 ## Requirements
 
 | | |
 |---|---|
-| **Zen Browser** with **Sine** | tested on Linux with Zen 1.25b, 1.26b and 1.27b |
-| **matugen** ≥ 4 | optional — without it a built-in amber palette is used |
-| **Google Sans Flex** (variable) | installed for you if missing (SIL OFL 1.1, from google/fonts) |
+| **Zen Browser** with **[Sine](https://github.com/CosmoCreeper/Sine)** | loads the mod, its preferences and its script |
+| **[Caelestia](https://github.com/caelestia-dots)** | writes `scheme.json` for live colours (Linux / Wayland) |
+| **matugen** ≥ 4, optional | only without Caelestia, or with `--matugen` / `m3e.colour-source = matugen` |
+| **Google Sans Flex** (variable) | installed for you by the installer if missing (SIL OFL 1.1) |
 | `bash`, `python3`, `fontconfig`, `curl` | for `install.sh` (`curl` only to fetch the font) |
-| Windows PowerShell 5.1 or PowerShell 7 | for `install.ps1` |
-| Linux compositor with blur or Windows 11 with transparency | only for *glass* |
+| `sine.allow-unsafe-js = true` | live palette reload, folder previews, album art, picker, page theming |
 
-## Install
+The upstream mod was tested on Linux with Zen 1.25b, 1.26b and 1.27b. Caelestia's scheme
+format used here is the one in `~/.local/state/caelestia/scheme.json` (`name`, `flavour`,
+`mode`, `colours`).
 
-Install [Sine](https://github.com/CosmoCreeper/Sine), open Zen once, then close it.
-Sine rewrites `mods.json` while Zen runs.
+## Install (Linux)
 
-### Windows
-
-Use **Windows PowerShell 5.1** or **PowerShell 7** as your regular user. The installer
-runs without administrator rights, Bash, Python or Quickshell.
-
-1. Download [zen-m3e-windows.zip](https://github.com/P3DROVFX/zen-m3e/releases/latest/download/zen-m3e-windows.zip) (includes Google Sans Flex)
-   and extract the entire archive. A Git checkout works too.
-2. With Zen closed, open the folder containing `install.ps1` in File Explorer.
-   Type `powershell` in the address bar and press **Enter**.
-3. Run the installation command. For PowerShell 7, replace `powershell.exe` with `pwsh`.
-
-   ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1
-   ```
-
-   If Windows blocks the downloaded script, review it before running
-   `Unblock-File .\install.ps1`, then retry the command.
-
-4. Reopen Zen and go to **Settings → Sine → M3 Expressive**. Disable conflicting
-   themes such as SuperPins, MatugenZen and Transparent Zen.
-
-**Multiple profiles or portable Zen.** The installer reads `%APPDATA%\zen\profiles.ini`
-and scans `%APPDATA%\zen\Profiles`. If it finds multiple Sine profiles or misses yours,
-copy **Profile Folder** from `about:support`, close Zen and substitute that path below.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -ProfilePath 'D:\Zen Profiles\Work'
-```
-
-**Optional features.** Append these arguments to the installation command as needed.
-
-| Argument | Effect |
-|---|---|
-| `-NoFontDownload` | Install offline using the existing or bundled Google Sans Flex, or the system fallback. |
-| `-Source '#6750a4'` | Generate a palette from a colour using matugen 4 on PATH. |
-| `-Source 'C:\Pictures\wallpaper.jpg'` | Generate a palette from an image using matugen 4 on PATH. |
-
-The built-in palette follows the system on a fresh Windows install. For live palette
-reload, folder previews and media artwork, set `sine.allow-unsafe-js` to `true` in
-`about:config` and restart Zen. This allows scripts from **all local Sine mods**,
-so enable it only if you trust them.
-
-#### Glass on Windows 11
-
-1. Enable **Windows Settings → Personalization → Colors → Transparency effects**.
-2. In **Zen Settings → Appearance → Window backdrop**, choose **Mica**, **Mica Alt**
-   or **Acrylic** when available.
-3. In **Settings → Sine → M3 Expressive**, enable **Show the Windows 11 backdrop**.
-   Choose **Light** under **Glass tint** for more transparency.
-
-#### Update or uninstall on Windows
-
-The installer copies the mod into `<profile>\chrome\sine-mods\m3-expressive`.
-To **update**, extract the latest ZIP into a fresh folder or run `git pull --ff-only`
-in your checkout. Close Zen and rerun the installation command from the updated
-folder. Omit `-Source` to keep your palette.
-
-To **uninstall**, close Zen and run the following, adding `-ProfilePath` if needed.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Uninstall
-```
-
-Previous files and Sine registry backups stay in `<profile>\m3e-backups`.
-See the [Windows guide](docs/windows.md) for backup recovery and backdrop limitations.
-
-### Linux
+Close Zen first (Sine rewrites `mods.json` while it runs).
 
 ```sh
-git clone https://github.com/P3DROVFX/zen-m3e ~/Projects/zen-m3e
-cd ~/Projects/zen-m3e
+git clone https://github.com/JASSIM-ALHUMAID/caelestia-m3e
+cd caelestia-m3e
 ./install.sh
 ```
 
+The installer:
+
+1. finds Zen profiles with Sine (native, XDG, Flatpak, Snap) and asks if there is more than
+   one; `--profile DIR` picks one explicitly (`about:support → Profile Folder`);
+2. links (or with `--copy` copies) the repo into `<profile>/chrome/sine-mods/caelestia-m3e`
+   and adds **Caelestia M3 Expressive** to `mods.json`;
+3. installs Google Sans Flex if no variable copy is present and copies it into the mod;
+4. renders `<mod>/colors.css` from Caelestia's `scheme.json`. If the file is missing it warns
+   and leaves the built-in palette; the script picks `scheme.json` up as soon as it exists.
+
+Then start Zen and open **Settings → Sine → Caelestia M3 Expressive**. Allow the mod's
+script in `about:config` (`sine.allow-unsafe-js = true`, which permits scripts from all local
+Sine mods) and restart Zen for live colour updates, the palette picker, folder previews,
+album art and themed browser pages. Without the script the palette still updates on restart.
+
+If the look doesn't appear, open `about:support`, click **Clear Startup Cache** and restart.
+
+### Options
+
 | Option | |
 |---|---|
-| `--source IMAGE` / `--source '#rrggbb'` | first palette from this image or colour instead of the detected one |
-| `--copy` | copy instead of symlink (default symlink: `git pull` + restart updates it) |
-| `--profile DIR` | a specific profile (*about:support → Profile Folder*). Without it the installer finds every Zen profile that has Sine — native, `~/.config/zen`, Flatpak, Snap — and asks if there is more than one |
-| `--no-matugen` | don't touch matugen; use the built-in palette |
-| `--no-font-download` | don't fetch Google Sans Flex if it isn't installed |
-| `--glass` | glass window — see [Glass](#glass-transparent-zen) |
+| `--copy` | copy instead of symlinking the repo (needed if you move/delete the clone) |
+| `--profile DIR` | install into a specific Zen profile |
+| `--scheme FILE` | render the first palette from another Caelestia scheme file |
+| `--no-font-download` | don't fetch Google Sans Flex if it is not installed |
+| `--glass` | translucent UI with compositor blur (see [Glass](#glass)) |
+| `--matugen` | also append the matugen template to `~/.config/matugen/config.toml` and render its first palette (for systems without Caelestia) |
+| `--source IMAGE` / `--source '#rrggbb'` | with `--matugen`: generate the palette from this image or colour |
 | `--uninstall` | remove the mod and its matugen block (backups are kept) |
 
-What it does:
+Updating: `git pull` (the default install is a symlink, so a restart is enough; with `--copy`
+run `./install.sh --copy` again). Uninstalling: `./install.sh --uninstall`; the mod's
+prefs in `about:config` (`m3e.*`) can be reset too.
 
-1. links (or copies) the mod into `<profile>/chrome/sine-mods/m3-expressive` and adds it
-   to Sine's `mods.json`;
-2. finds your variable Google Sans Flex — or, if there is none, downloads it from
-   [google/fonts](https://github.com/google/fonts/tree/main/ofl/googlesansflex) (pinned
-   commit, SHA-256 checked) into `~/.local/share/fonts` — and copies it into the mod:
-   Gecko only applies variable-font axes in the browser UI to a face loaded through
-   `@font-face`;
-3. appends the template to `~/.config/matugen/config.toml` (created if missing), so every
-   later `matugen` run also recolours Zen;
-4. renders a first palette. matugen keeps no state of its own, so the installer finds a
-   source: `--source`, else the ii shell's current colour, else the wallpaper your desktop
-   shows (swww/awww, hyprpaper, waypaper, KDE Plasma, GNOME) — and says which it used.
-   For a specific image or colour, run it with `--source`:
+### Manual install
 
-   ```sh
-   ./install.sh --source ~/Pictures/wall.jpg     # or --source '#8c4a00'
-   ```
+If Sine is already set up and you would rather not run the script:
 
-Start Zen and open **Settings → Sine**: **M3 Expressive** is there with its preferences.
-Disable **SuperPins**, **MatugenZen** and **Transparent Zen** if you have them — this mod
-replaces all three.
+1. Copy or symlink the repo to `<profile>/chrome/sine-mods/caelestia-m3e`.
+2. Add `theme.json` (with `"enabled": true, "origin": "local"`) under its `id`
+   (`caelestia-m3e`) in `<profile>/chrome/sine-mods/mods.json`.
+3. Render the initial palette:
+   `python3 tools/caelestia_to_css.py --output <profile>/chrome/sine-mods/caelestia-m3e/colors.css`
+4. Restart Zen. The mod's script reads `~/.local/state/caelestia/scheme.json` live once
+   `sine.allow-unsafe-js` is on.
 
-To let the mod's script run (live palette reload, folder previews, album art), set
-`sine.allow-unsafe-js` to `true` in `about:config`: Sine only runs scripts of locally
-installed mods with it. Everything else works without it.
+## Colour settings
 
-**On ii-p3drovfx** there is nothing to add: the installer takes the shell's current
-colour, and from then on the shell's own matugen run recolours Zen on
-every wallpaper change and light/dark switch. Keep **Light / dark** on *Follow the shell*.
+Everything is in **Settings → Sine → Caelestia M3 Expressive** and applies live where noted.
 
-**Everywhere else**, run matugen when your wallpaper changes (`matugen image ~/wall.jpg -m dark`,
-or from your wallpaper tool); Zen follows within seconds (on restart without the script).
-If your desktop switches light/dark without re-running matugen, set **Light / dark** to
-*Follow the system*.
+| Preference | |
+|---|---|
+| `m3e.colour-source` | `auto` (default): Caelestia, else matugen / Quickshell · `caelestia`: only `scheme.json` · `matugen`: skip Caelestia |
+| `m3e.caelestia-path` | another Caelestia scheme file; empty uses `$XDG_STATE_HOME/caelestia/scheme.json` (else `~/.local/state/caelestia/scheme.json`) |
+| `m3e.scheme` | light/dark: **Follow the colour source** (default — Caelestia's or matugen's mode), system, or force light/dark. Forcing light/dark only makes sense with a dual-mode palette (matugen or picker presets); Caelestia is single-mode and follows its own `mode` |
+| `m3e.colors-path` | manual palette override: a `colors.css`-style file or a JSON palette (Caelestia `scheme.json` or Quickshell `colors.json` shape) |
+| `m3e.palette` | set by the palette picker: a preset, your own, or empty for automatic |
 
-## Glass (Transparent Zen)
+Caelestia itself is the switch for light/dark: change the mode in Caelestia (or its
+wallpaper) and `scheme.json` carries the new colours and `mode`; the browser follows.
 
-For Windows, see [Windows 11 backdrops](docs/windows.md#glass-on-windows-11).
+### Using without Caelestia (matugen / Quickshell)
 
-On Linux, glass replaces [Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen):
-the browser UI turns translucent and your compositor's blur shows through the sidebar,
-top bar, gaps, empty tabs and the browser's own `about:` pages, while web pages and video
-stay opaque. With Zen closed:
+- Pick **matugen / Quickshell only** as the colour source, or install with `--matugen`.
+- Quickshell's `~/.local/state/quickshell/user/generated/colors.json` and a matugen-generated
+  `colors.css` in the mod folder work as in upstream zen-m3e; whichever is newer wins.
+- Run matugen on wallpaper changes (`matugen image ~/wall.jpg -m dark`); `--matugen` adds the
+  template to `~/.config/matugen/config.toml`. For a first palette use
+  `./install.sh --matugen --source ~/Pictures/wall.jpg` (or `--source '#rrggbb'`).
+- On systems with both Caelestia and matugen, keep the source on `auto` (Caelestia wins).
 
-```sh
-./install.sh --glass
-```
+### Windows
 
-It turns on `zen.widget.linux.transparency` (window alpha),
-`browser.tabs.allow_transparent_browser` and `m3e.translucent`, and moves out old
-`userChrome.css` / `userContent.css` rules that force *every* page transparent (backups
-as `*.bak-zen-m3e`).
+Caelestia's shell is Linux-only, so on Windows `install.ps1` (kept from upstream, with the
+fork's mod id) uses matugen via `-Source` or the built-in palettes and the palette picker.
+See [`docs/windows.md`](docs/windows.md).
 
-- **Sites** decide for themselves — in practice the **Zen Internet** add-on, whose per-site
-  styles ([sameerasw/my-internet](https://github.com/sameerasw/my-internet)) clear a
-  site's background so the glass shows through, as on Windows.
-- **Tint** — *Glass tint* light / medium / strong in the mod's settings.
-- **Menus** are separate popups and stay nearly opaque unless your compositor blurs
-  popups (Hyprland: `decoration { blur { popups = true } }`); then lower
-  *Menu tint*.
+## What it themes
+
+All of upstream zen-m3e's Material 3 Expressive interface, with Caelestia colours:
+
+- **Sidebar, reorganised** so tabs start high: URL field · essentials · dashed *New tab* chip ·
+  **PINNED** (pinned tabs and folders as rows; a closed folder shows a favicon preview and
+  count) · **TABS**. Grouped shapes with a primary pill on the current row, faded list edges,
+  compact floating sidebar blurring the page under it, collapsed icon-only variant.
+- **Search overlay** sliding from the top with localised sections, relative history dates
+  and tab actions; **menus and app menu** as separate rounded rows with Zen icons in badges;
+  **Ctrl+Tab switcher** as cards on a sheet; site panel, **Library**, **Little Zen**, find
+  popup, status panel, toasts, tooltips, **translations panel**, Android-like **media player**.
+- **Browser pages** (Settings, Add-ons, `about:config`, …) and selected text follow the
+  palette, light/dark mode and glass; selected text on websites gets a primary tint.
+- **Motion**: springs on shape and position, selection pops, folders dealing in, context
+  menus growing from the click; reduced motion honoured; no shadows — surfaces separate by tone.
+- **Pick your own look** in *Palettes and corners*: 51 built-in palettes, light/dark, corner
+  radius, custom palettes from a colour or JSON. *Automatic* returns to Caelestia / the
+  colour source.
+
+## Glass
+
+On Linux, `./install.sh --glass` (with Zen closed) turns on window alpha, transparent
+browser `about:` pages and `m3e.translucent`; the compositor's blur then shows through the
+sidebar, top bar, gaps, empty tabs and `about:` pages while web pages and video stay opaque.
+It replaces Transparent Zen's `userChrome.css` / `userContent.css` rules that made every page
+transparent (backups as `*.bak-zen-m3e`).
+
+- **Sites** decide for themselves — in practice the **Zen Internet** add-on.
+- **Tint** — *Glass tint* light / medium / strong; *Solid compact sidebar* for a non-blurred
+  compact rail.
+- **Menus** stay nearly opaque unless your compositor blurs popups (Hyprland:
+  `decoration { blur { popups = true } }`); then lower *Menu tint*.
+- Per-compositor notes: [`docs/compatibility.md`](docs/compatibility.md).
 
 ## Palettes and corners
 
-App menu → **Palettes and corners** (or its checkbox in the mod's settings). It needs the
-mod's script. Choose one of 51 palettes, light or dark, and the corners of every component.
-*Automatic* goes back to matugen or the shell. Palettes with a single mode set light or
-dark themselves.
+App menu → **Palettes and corners** (or its checkbox in the mod's settings). Needs the mod's
+script. Choose one of 51 palettes, light or dark, and the corners of every component.
+*Automatic* goes back to Caelestia / matugen / Quickshell. Palettes with a single mode set
+light or dark themselves.
 
 Add your own with *Create from colour*, *Import JSON* or *Paste JSON*, or put files in
 `<profile>/chrome/m3e-palettes`. Only `primary` is required; missing roles are generated:
@@ -231,21 +193,23 @@ Use `{"name": "Mine", "light": {…}, "dark": {…}}` for both modes. Role names
 
 ## Preferences
 
-All in **Settings → Sine → M3 Expressive**.
+All in **Settings → Sine → Caelestia M3 Expressive**.
 
 | Preference | |
 |---|---|
-| `m3e.scheme` | light/dark: follow the shell (matugen's mode), the system, or force one |
+| `m3e.colour-source` | `auto`, `caelestia` or `matugen` (see above) |
+| `m3e.caelestia-path` | Caelestia scheme file (empty = default location) |
+| `m3e.scheme` | light/dark: follow the colour source (default), the system, or force one |
 | `m3e.palette` | set by the picker: a preset, your own, or empty for automatic |
 | `m3e.radius` | corners of every component, 0 to 1.5 (default 1) |
-| `m3e.colors-path` | another palette file (empty = the mod's `colors.css`) |
+| `m3e.colors-path` | manual palette file override (empty = the mod's `colors.css`) |
 | `m3e.translucent`, `m3e.translucent-strength` | glass |
 | `m3e.compact-solid` | solid compact sidebar instead of blurring the page under it (off by default) |
 | `m3e.menu-tint` | menu tint: nearly solid (default), 85, 75 or 65% |
 | `m3e.compact-tint` | compact sidebar tint: 30, 45, 60 (default), 75 or 90% |
 | `zen.urlbar.behavior` | when search floats: on shortcuts and new tabs (Zen's default), always (also when clicking the address bar), or never |
 | `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |
-| `m3e.search-show-suggestions` | show Zen’s suggestions immediately on open and after clearing the field (off by default) |
+| `m3e.search-show-suggestions` | show Zen's suggestions immediately on open and after clearing the field (off by default) |
 | `m3e.page-radius` | page corner radius (0–32 px); keep it ≤ your WM's corner radius minus the gap |
 | `m3e.media-expanded` | always show the full media card |
 | `m3e.essentials.width` / `.gap` / `.no-grow` / `.transparent` | essentials tiles |
@@ -256,71 +220,68 @@ All in **Settings → Sine → M3 Expressive**.
 
 ## Limitations
 
-- **Zen updates can break parts of it.** The mod styles Zen's own markup; it was built
-  against Zen 1.25b.
-- **Glass needs a blurring compositor.** On KDE (KWin), GNOME, sway or niri the window
-  turns translucent but unblurred — keep glass off there. Per-compositor details in
-  [`docs/compatibility.md`](docs/compatibility.md).
-- **The compact sidebar's blur covers the page, not the desktop.** Under a transparent page
-  (Zen Internet) it shows the palette's surface instead of your wallpaper. The search
-  overlay and find bar stay opaque or nearly so.
-- **The library button is placed in the top bar by CSS**, anchored right after the top
-  bar's last button; its recent-downloads hover stack is off while it's up there. In
-  compact mode with a separate top toolbar Zen moves that bar out of the sidebar, so the
-  library stays in the sidebar's foot.
-- **Without the script** there is no palette picker, live reload, page theming (`about:` pages, selected text on websites), folder preview, album art, scroll-edge
-  fades, hidden scrollbar, popup motion or translations swap button. The floating
-  field still opens and expands on input. Its extra headings, dates, clear button
-  and exit animation require `m3e.uc.js`.
+- **Caelestia writes one mode per scheme.** While Caelestia is the colour source, the
+  *Light / dark* preference cannot conjure the other mode: use *Follow the colour source*
+  (default) and switch light/dark in Caelestia. Forcing a mode is for matugen or picker
+  palettes that carry both modes.
+- **Live updates need the mod's script.** Without `sine.allow-unsafe-js`, `colors.css` is
+  refreshed by `install.sh` and on restart only; the dynamic sheet reload, page theming,
+  picker, and popup/folder/media extras are off.
+- **Caelestia scheme format changes** in future Caelestia releases could require updating
+  the role mapping (`tools/caelestia_to_css.py` and `CAELESTIA_FALLBACKS` in `m3e.uc.js`).
+- **Zen updates can break parts of it** (upstream was built against Zen 1.25-era markup).
+  `docs/compatibility.md` covers the upstream-tested versions and glass per compositor.
+- **Glass needs a blurring compositor**; without one the UI turns translucent but unblurred.
+- **The compact sidebar's blur covers the page, not the desktop**; under a transparent page
+  it shows the palette's surface.
+- **The library button is placed in the top bar by CSS**; in compact mode with a separate
+  top toolbar it stays in the sidebar's foot.
+- **Not everything is themed**: Zen's separate settings window and websites keep their own
+  styles (websites only get the selection tint unless a palette is applied via Zen Internet /
+  Dark Reader or the picker).
 
-## Documentation
+## Tests
 
-| | |
-|---|---|
-| [`docs/compatibility.md`](docs/compatibility.md) | what is generic, what is tied to ii / Hyprland, glass by compositor |
-| [`docs/design.md`](docs/design.md) | tokens, where each M3E technique lives, type, elevation, motion |
-| [`tests/README.md`](tests/README.md) | the sandboxed visual-test setup |
-| [`CHANGELOG.md`](CHANGELOG.md) | every release |
-
-## Contributing
-
-```
-src/           the stylesheet, one file per area (tokens, sidebar, urlbar, menus, …)
-src/content/   styles for about: pages
-m3e.uc.js      the optional runtime script
-matugen/       the matugen template
-palettes/      the picker's presets (JSON) → palettes.json
-build.py       src/*.css → chrome.css, src/content/*.css → content.css, palettes/ → palettes.json; generates the palette, shapes and menu icons
-tools/logo.py  regenerate the SVG and PNG marks in assets/logo/ with rsvg-convert
-tools/         banner.py (this README's banner), release-banner.py (release announcement cards)
-tests/         Marionette client and screenshot scenes
+```sh
+python3 -m unittest tests/test_caelestia_to_css.py -v   # converter: roles, fallbacks, CLI
+node tests/test_caelestia_js.mjs                         # JS ⇄ Python parity (needs Node)
 ```
 
-Edit `src/`, then run `./build.py` — never edit `chrome.css` or `content.css`. With the default symlink
-install, restart Zen to see changes. Visual checks run in a sandboxed, headless Zen so
-they never touch your own browser ([`tests/README.md`](tests/README.md)). Keep to the
-rules in [`docs/design.md`](docs/design.md): tokens only, no lines or shadows, one
-technique per place, nothing that loops.
+`tests/README.md` describes the upstream visual-test sandbox; `tests/windows.ps1` tests the
+Windows installer.
 
-## Credits
+## Repository layout
 
+```
+src/                the stylesheet, one file per area (tokens, sidebar, urlbar, menus, …)
+src/content/        styles for about: pages
+m3e.uc.js           optional runtime script (live palette, picker, search, extras)
+tools/caelestia_to_css.py   Caelestia scheme.json -> colors.css (also run by install.sh)
+matugen/            matugen template (optional colour source)
+palettes/           the picker's presets (JSON) -> palettes.json
+build.py            src/*.css -> chrome.css, src/content/*.css -> content.css, palettes/ -> palettes.json
+tests/              converter tests, JS/Python parity, Marionette screenshots, Windows installer test
+docs/               design notes, compatibility, Windows
+```
+
+Edit `src/`, then run `./build.py --no-matugen` (needs `matugen` without the flag only to
+regenerate the built-in fallback palette) — never edit `chrome.css` or `content.css` by hand.
+
+## Credits and license
+
+- **Fork:** [JASSIM-ALHUMAID/caelestia-m3e](https://github.com/JASSIM-ALHUMAID/caelestia-m3e),
+  based on [P3DROVFX/zen-m3e](https://github.com/P3DROVFX/zen-m3e) (MIT, © P3DROVFX and
+  contributors). Upstream merges can be pulled in with
+  `git fetch upstream && git merge upstream/main`.
+- **Caelestia** by [caelestia-dots](https://github.com/caelestia-dots) — the colour scheme
+  and `scheme.json` format this fork reads.
 - **[Zen Browser](https://zen-browser.app)** and **[Sine](https://github.com/CosmoCreeper/Sine)**.
-- **[SuperPins](https://github.com/CosmoCreeper/Zen-Themes/tree/main/SuperPins)** — the
-  essentials and tab-row options are adapted from it (MIT, © 2025 JLBlk, CosmoCreeper and
-  contributors).
-- **[Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen)**
-  and **Zen Internet** by [sameerasw](https://github.com/sameerasw) — glass builds on the
-  same Zen prefs and works hand in hand with Zen Internet's site styles.
-- **ii Quickshell shell** — the palette presets are its default themes, by P3DROVFX and
-  vaguesyntax. They recreate schemes by their own authors, such as Catppuccin, Gruvbox,
-  Nord, Dracula and Rosé Pine.
-- **[matugen](https://github.com/InioX/matugen)** by InioX.
-- **Google Sans Flex** and **Material 3 Expressive** by Google.
-- **[illogical-impulse](https://github.com/end-4/dots-hyprland)** by end-4, the shell
-  ii-p3drovfx grows from.
-
-## License
-
-[MIT](LICENSE). Google Sans Flex is © The Google Sans Flex Authors, under the
-[SIL Open Font License 1.1](https://openfontlicense.org); it isn't stored in this
-repository — the installer uses your copy or fetches the official one (with its `OFL.txt`).
+- **[SuperPins](https://github.com/CosmoCreeper/Zen-Themes/tree/main/SuperPins)** (MIT,
+  © 2025 JLBlk, CosmoCreeper and contributors), **[Transparent Zen](https://github.com/sameerasw/zen-themes/tree/main/TransparentZen)**
+  and **Zen Internet** by sameerasw, **[matugen](https://github.com/InioX/matugen)** by InioX,
+  **Google Sans Flex** and **Material 3 Expressive** by Google, and the
+  **[illogical-impulse](https://github.com/end-4/dots-hyprland)** shell by end-4.
+- **License:** [MIT](LICENSE) for the mod; Google Sans Flex is under the
+  [SIL Open Font License 1.1](https://openfontlicense.org) and is not stored in this repo
+  (the installer uses your copy or fetches the official one with its `OFL.txt`). See
+  [`NOTICE`](NOTICE) and upstream's notices.

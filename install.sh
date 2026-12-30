@@ -1,46 +1,54 @@
 #!/usr/bin/env bash
-# Install M3 Expressive into a Zen profile that uses Sine, and hook it into matugen.
+# Install Caelestia M3 Expressive (a fork of zen-m3e) into a Zen profile that uses
+# Sine, and render its first palette from Caelestia's scheme.json.
 #
-#   ./install.sh                 symlink this repo into the default Zen profile
+#   ./install.sh                 symlink this repo into the default Zen profile and
+#                                render colors.css from ~/.local/state/caelestia/scheme.json
 #   ./install.sh --copy          copy instead of symlink
 #   ./install.sh --profile DIR   pick the profile explicitly (about:support > Profile Folder).
 #                                Without it: every Zen profile with Sine — native ~/.zen,
 #                                ~/.config/zen, Flatpak, Snap — most recently used first;
 #                                asks when there is more than one.
-#   ./install.sh --no-matugen    skip the matugen template
+#   ./install.sh --scheme FILE   Caelestia scheme.json to render the first palette from
+#                                (default: $XDG_STATE_HOME/caelestia/scheme.json, else
+#                                ~/.local/state/caelestia/scheme.json)
 #   ./install.sh --no-font-download
 #                                don't fetch Google Sans Flex when it isn't installed
-#   ./install.sh --source SRC    colours from a specific image or #hex colour, e.g.
-#                                  ./install.sh --source ~/Pictures/wall.jpg
-#                                  ./install.sh --source '#8c4a00'
+#   ./install.sh --matugen       also hook the mod into matugen (for systems without
+#                                Caelestia); no matugen block is touched by default
+#   ./install.sh --source SRC    with --matugen: first palette from an image or #hex colour
+#                                  ./install.sh --matugen --source ~/Pictures/wall.jpg
+#                                  ./install.sh --matugen --source '#8c4a00'
 #                                without it: the ii shell's colour, else the detected
 #                                wallpaper (swww/awww, hyprpaper, waypaper, KDE, GNOME).
-#                                Re-run with it any time to change the palette.
-#   ./install.sh --uninstall     remove the mod and the matugen template block
+#   ./install.sh --uninstall     remove the mod and the matugen template block (if any)
 #   ./install.sh --glass         translucent window (Linux "Mica"): window alpha on, pages
 #                                opaque; moves out userChrome/userContent rules that make
 #                                every page transparent (backups kept). Zen must be closed.
 #
-# Close Zen first: Sine rewrites mods.json while it runs.
+# Caelestia's scheme.json updates live while Zen runs when the mod's script is allowed
+# (about:config > sine.allow-unsafe-js = true). Close Zen before running this.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MOD_ID="m3-expressive"
+MOD_ID="caelestia-m3e"
 MATUGEN_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/matugen/config.toml"
 MARK_BEGIN="# >>> zen-m3e >>>"
 MARK_END="# <<< zen-m3e <<<"
 
-mode=symlink profile="" matugen=1 uninstall=0 glass=0 source="" download_font=1
+mode=symlink profile="" matugen=0 uninstall=0 glass=0 source="" scheme_path="" download_font=1
 while (($#)); do
     case "$1" in
         --copy) mode=copy ;;
         --profile) profile="$2"; shift ;;
+        --matugen) matugen=1 ;;
         --no-matugen) matugen=0 ;;
+        --scheme) scheme_path="$2"; shift ;;
         --uninstall) uninstall=1 ;;
         --glass) glass=1 ;;
-        --source) source="$2"; shift ;;
+        --source) source="$2"; matugen=1; shift ;;
         --no-font-download) download_font=0 ;;
-        -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
     shift
@@ -162,12 +170,12 @@ try:
     mods = json.load(open(path))
 except FileNotFoundError:
     mods = {}
+theme = json.load(open(theme_path))
 if action == "add":
-    theme = json.load(open(theme_path))
     theme.update(enabled=True, origin="local")
     mods[theme["id"]] = theme
 else:
-    mods.pop("m3-expressive", None)
+    mods.pop(theme["id"], None)
 json.dump(mods, open(path, "w"), indent=2)
 EOF
 }
@@ -185,7 +193,7 @@ EOF
 }
 
 add_matugen_block() {
-    command -v matugen >/dev/null || die "matugen not found (install it, or use --no-matugen)"
+    command -v matugen >/dev/null || die "matugen not found (install it, or omit --matugen)"
     if [[ ! -f "$MATUGEN_CFG" ]]; then
         mkdir -p "$(dirname "$MATUGEN_CFG")"
         printf '[config]\n' >"$MATUGEN_CFG"
@@ -255,6 +263,20 @@ render_now() {
         echo "         not the right wallpaper? run again with --source IMAGE"
 }
 
+# Caelestia: render the static colors.css (used before the mod's script runs and on
+# restarts) from scheme.json. m3e.uc.js follows the same file live afterwards.
+render_caelestia() {
+    local out="$target/colors.css" args=(--output "$target/colors.css")
+    [[ -n "$scheme_path" ]] && args+=(--scheme "$scheme_path")
+    if python3 "$REPO/tools/caelestia_to_css.py" "${args[@]}"; then
+        echo "palette: Caelestia scheme -> $out"
+    else
+        rm -f "$out"
+        echo "warning: no usable Caelestia scheme yet; the built-in palette is used until" >&2
+        echo "         Caelestia writes scheme.json (the mod's script picks it up live)." >&2
+    fi
+}
+
 # ---------------------------------------------------------------- glass
 set_pref() {   # set_pref NAME VALUE  (prefs.js; Zen must be closed)
     python3 - "$profile/prefs.js" "$1" "$2" <<'EOF'
@@ -306,7 +328,7 @@ cp "$mods_dir/mods.json" "$mods_dir/mods.json.bak-zen-m3e" 2>/dev/null || true
 if ((uninstall)); then
     edit_mods_json remove
     rm -rf "$target"
-    ((matugen)) && remove_matugen_block
+    remove_matugen_block
     echo "removed $MOD_ID from $profile"
     exit 0
 fi
@@ -316,7 +338,7 @@ if [[ $mode == symlink ]]; then
     ln -s "$REPO" "$target"
 else
     mkdir -p "$target"
-    cp -r "$REPO"/{theme.json,preferences.json,chrome.css,content.css,palettes.json,m3e.uc.js,README.md,matugen} "$target"/
+    cp -r "$REPO"/{theme.json,preferences.json,chrome.css,content.css,palettes.json,m3e.uc.js,README.md,LICENSE,NOTICE,matugen} "$target"/
 fi
 edit_mods_json add
 
@@ -369,6 +391,8 @@ fi
 if ((matugen)); then
     add_matugen_block
     render_now
+else
+    render_caelestia
 fi
 
 cat <<EOF
@@ -376,11 +400,14 @@ installed $MOD_ID ($mode) into
   $profile
 
 Next:
-  * Start Zen. Settings > Sine shows "M3 Expressive" with its preferences.
-  * Colours from a specific image or colour instead:
-      ./install.sh --source ~/Pictures/wall.jpg      (or --source '#rrggbb')
+  * Start Zen. Settings > Sine shows "Caelestia M3 Expressive" with its preferences.
+  * Colours follow Caelestia's scheme.json ($XDG_STATE_HOME/caelestia/scheme.json or
+    ~/.local/state/caelestia/scheme.json) and its light/dark mode live while Zen runs.
+  * To let the mod's script run (live palette reload, folder previews, album art), set
+    "sine.allow-unsafe-js" to true in about:config: Sine only runs scripts of local
+    mods with it. Without it the palette updates on restart.
+  * No Caelestia yet or using another shell? In the mod's settings pick "matugen /
+    Quickshell only", or re-run with --matugen (and --source IMAGE or '#rrggbb').
   * Disable SuperPins, MatugenZen and Transparent Zen: this mod replaces them (glass:
     ./install.sh --glass with Zen closed).
-  * Live palette reload needs the mod's script; Sine only runs scripts of local mods
-    when "sine.allow-unsafe-js" is true. Without it the palette updates on restart.
 EOF

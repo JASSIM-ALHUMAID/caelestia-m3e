@@ -1,6 +1,43 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 — 2026-12-30
+
+**Caelestia fork.** [JASSIM-ALHUMAID/caelestia-m3e](https://github.com/JASSIM-ALHUMAID/caelestia-m3e),
+based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tint changes
+(upstream commit `583f094`).
+
+### New
+
+- **Caelestia colour source (default):** the browser reads Caelestia's
+  `~/.local/state/caelestia/scheme.json` (`$XDG_STATE_HOME` honoured) and follows its colours
+  and light/dark `mode` live. No matugen, Quickshell or template setup is needed. Caelestia's
+  camelCase roles map onto the mod's M3 roles; its three missing roles fall back
+  (`surfaceVariant` → `surfaceContainerHighest`, `shadow`/`scrim` → `#000000`).
+- **`tools/caelestia_to_css.py`:** renders the static `colors.css` from `scheme.json`
+  (atomic write, clear errors, `--scheme` / `--output`). `install.sh` runs it at install
+  time so colours also work before the mod's script is allowed. `m3e.uc.js` performs the
+  same conversion in the browser for live reloads; the two are tested for byte parity.
+- **`m3e.colour-source` preference:** `auto` (Caelestia, else matugen / Quickshell — default),
+  `caelestia` only, or `matugen` only. `m3e.caelestia-path` points at another scheme file.
+- **Installer:** renders the first palette from Caelestia by default, takes `--scheme FILE`,
+  copies `LICENSE`/`NOTICE` on `--copy`, and its `mods.json` removal no longer hardcodes
+  the old id. `--matugen` (and `--source`) are now opt-in for non-Caelestia setups;
+  `--uninstall` always removes the matugen block if one is present.
+- **Fork identity:** mod id `caelestia-m3e`, name **Caelestia M3 Expressive**, its own
+  `sine-mods/caelestia-m3e` folder, and updated `theme.json` metadata.
+- **Tests:** `tests/test_caelestia_to_css.py` (mapping, fallbacks, modes, CLI, default
+  path) and `tests/test_caelestia_js.mjs` (JS ⇄ Python parity).
+
+### Changed
+
+- `m3e.scheme` label now reads *Follow the colour source (Caelestia's or matugen's mode)*;
+  `m3e.colors-path` is described as a palette file override accepting `.css` or `.json`
+  (Caelestia or Quickshell shape).
+- README rewritten around Caelestia; `docs/design.md` colour pipeline, `docs/compatibility.md`
+  requirements and `docs/windows.md` updated. Windows keeps matugen / built-in palettes
+  because Caelestia is Linux-only.
+
+### From upstream, previously unreleased
 
 - **Compact sidebar:** the floating sidebar blurs the page under it, with or without glass, also over pages made transparent by Zen Internet. *Compact sidebar tint* (`m3e.compact-tint`) goes from 30% to 90%, and *Solid compact sidebar* (`m3e.compact-solid`) brings the old look back. It also stays solid when the system asks for reduced transparency.
 - **Menu tint:** `m3e.menu-tint` replaces the *Translucent menus too* checkbox: nearly solid (the default), 85%, 75% or 65%. Rows are lighter too, so more of the blur shows. If you had the checkbox on, choose a tint.

@@ -11,13 +11,41 @@
   },
   {
     "type": "dropdown",
+    "property": "m3e.colour-source",
+    "label": "Colour source",
+    "defaultValue": "auto",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "Auto: Caelestia, else matugen / Quickshell",
+        "value": "auto"
+      },
+      {
+        "label": "Caelestia (scheme.json)",
+        "value": "caelestia"
+      },
+      {
+        "label": "matugen / Quickshell only",
+        "value": "matugen"
+      }
+    ]
+  },
+  {
+    "type": "string",
+    "property": "m3e.caelestia-path",
+    "label": "Caelestia scheme file (leave empty for the default)",
+    "defaultValue": "",
+    "placeholder": "(empty: ~/.local/state/caelestia/scheme.json)"
+  },
+  {
+    "type": "dropdown",
     "property": "m3e.scheme",
     "label": "Light / dark",
     "defaultValue": "shell",
     "placeholder": false,
     "options": [
       {
-        "label": "Follow the shell (matugen mode)",
+        "label": "Follow the colour source (Caelestia's or matugen's mode)",
         "value": "shell"
       },
       {
@@ -37,7 +65,7 @@
   {
     "type": "string",
     "property": "m3e.colors-path",
-    "label": "Matugen palette file (leave empty for the default)",
+    "label": "Palette file override (.css or .json; leave empty for the default)",
     "defaultValue": "",
     "placeholder": "(empty: colors.css inside this mod)"
   },

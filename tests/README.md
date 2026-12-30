@@ -1,4 +1,18 @@
-# Visual tests
+# Tests
+
+## Caelestia palette conversion (no browser needed)
+
+```sh
+python3 -m unittest tests/test_caelestia_to_css.py -v   # roles, fallbacks, modes, CLI
+node tests/test_caelestia_js.mjs                         # m3e.uc.js ⇄ Python parity (needs Node)
+```
+
+The Python test uses `tests/fixtures/caelestia-scheme-dark.json` (a real dark Caelestia
+scheme). The Node test extracts the conversion block from `m3e.uc.js` and checks that its
+output for the fixture and several light/fallback variations is byte-identical to
+`tools/caelestia_to_css.py`.
+
+## Visual tests (upstream sandbox)
 
 Screenshots of a **sandboxed** Zen: a copy of a profile, on a headless display, so it
 never touches the browser you are using.
@@ -11,7 +25,7 @@ never touches the browser you are using.
    ```
 
 2. Sandbox profile: copy `chrome/` and `prefs.js` from your profile into a scratch
-   directory, symlink this repo to `chrome/sine-mods/m3-expressive`, add it to
+   directory, symlink this repo to `chrome/sine-mods/caelestia-m3e`, add it to
    `mods.json`, and in `user.js` set `marionette.port` to `2829` and
    `sine.allow-unsafe-js` to `true`.
 

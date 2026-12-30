@@ -1,11 +1,11 @@
 {
-  "id": "m3-expressive",
-  "name": "M3 Expressive",
-  "description": "Material 3 Expressive for Zen on Linux and Windows: matugen colours (light/dark), Google Sans Flex, shape morphs and spring motion. Sidebar, floating search, find bar, menus, panels and Little Zen.",
-  "homepage": "https://github.com/P3DROVFX/zen-m3e",
-  "author": "P3DROVFX",
-  "version": "1.3.2",
-  "tags": ["Theme", "Material", "Material 3", "Expressive", "Matugen", "Animations"],
+  "id": "caelestia-m3e",
+  "name": "Caelestia M3 Expressive",
+  "description": "Material 3 Expressive for Zen, driven live by Caelestia's colour scheme (scheme.json, light/dark): Google Sans Flex, shape morphs, spring motion, sidebar, floating search, find bar, menus, panels and Little Zen. Fork of zen-m3e with matugen, Quickshell and built-in palettes still available.",
+  "homepage": "https://github.com/JASSIM-ALHUMAID/caelestia-m3e",
+  "author": "P3DROVFX (zen-m3e); Caelestia fork by JASSIM-ALHUMAID",
+  "version": "1.4.0",
+  "tags": ["Theme", "Material", "Material 3", "Expressive", "Caelestia", "Matugen", "Animations"],
   "fork": ["zen"],
   "style": {
     "chrome": "chrome.css",
@@ -13,8 +13,8 @@
   },
   "scripts": {
     "m3e.uc.js": {
-      "name": "M3 Expressive",
-      "description": "Live matugen palette, light/dark scheme, search categories, popup motion and the translations swap button.",
+      "name": "Caelestia M3 Expressive",
+      "description": "Live Caelestia / matugen palette, light/dark scheme, search categories, popup motion and the translations swap button.",
       "include": ["chrome://browser/content/browser.xhtml"]
     }
   },

@@ -21,7 +21,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = [Text.UTF8Encoding]::new($false)
-$id = 'm3-expressive'
+$id = 'caelestia-m3e'
 
 function Test-SineProfile($Path) {
     (Test-Path -LiteralPath (Join-Path $Path 'chrome/JS/sine.sys.mjs') -PathType Leaf) -or
@@ -94,7 +94,7 @@ function New-ModPalette($Folder) {
     $config = Join-Path $Folder 'palette.toml'
     $toml = @"
 [config]
-[templates.zen-m3e]
+[templates.caelestia-m3e]
 input_path = "$base/matugen/zen-m3e.css"
 output_path = "$base/colors.css"
 "@

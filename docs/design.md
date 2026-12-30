@@ -85,14 +85,24 @@ field) and by gaps; popups by their own surface colour.
 ## Colour pipeline
 
 ```
-wallpaper ─ matugen ─▶ sine-mods/m3-expressive/colors.css  (both schemes + {{ mode }})
+Caelestia wallpaper / mode ─▶ ~/.local/state/caelestia/scheme.json
+                                  │
+                    tools/caelestia_to_css.py (install.sh)      m3e.uc.js (live, optional)
+                                  ▼                                  │
+                       sine-mods/caelestia-m3e/colors.css ◀──────────┘
+                                  │  (both --m3-light-*/-dark-* sets + --m3e-scheme;
+                                  │   Caelestia writes one mode, so both sets get it)
+wallpaper ─ matugen ─▶ colors.css (optional, --matugen)
                          │
 chrome.css ── @import ───┘   unlayered: wins over the fallback palette (@layer)
            └─ -moz-pref("m3e.scheme", …) blocks (!important) force light/dark/system
-m3e.uc.js  ── reloads colors.css as an author sheet when it changes (optional)
+m3e.uc.js  ── reloads scheme.json / colors.css as an author sheet when it changes
            └─ copies the window's computed tokens + content.css into one user sheet for
               about: pages (global, so it reaches content processes)
 ```
+Colour source order (`m3e.colour-source = auto`): Caelestia's `scheme.json`, else
+Quickshell's `colors.json` / matugen `colors.css`, else the built-in palette. A palette
+chosen in the picker (`m3e.palette`) or a manual `m3e.colors-path` override comes first.
 
 ## Browser pages
 
