@@ -97,7 +97,7 @@
   {
     "type": "checkbox",
     "property": "m3e.dismiss-startup-urlbar",
-    "label": "Start an empty window without the URL/search field: stay on the empty New Tab and hide the URL bar until you type, click or open a page (needs the mod's script)",
+    "label": "Don't auto-open the floating search when a window starts: dismiss the URL bar/search Zen focuses on launch; the docked sidebar URL bar stays visible (needs the mod's script)",
     "defaultValue": true
   },
   {

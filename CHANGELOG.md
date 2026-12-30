@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.5 — 2026-12-31
+
+### Changed
+
+- **Startup keeps the docked URL bar visible (reverts hiding/removing it in 1.5.1–1.5.4):**
+  the `m3e-startup-empty` state, its CSS (hidden/collapsed URL-bar row) and the startup
+  typing special-case are removed. The sidebar URL bar stays in its normal place at launch.
+  The startup guard still stops Zen's automatic URL-bar focus from opening the floating
+  search sheet at launch, in every `zen.urlbar.behavior` mode, and now also reacts through
+  a capture `focus` listener so the overlay doesn't flash before being closed. Floating
+  search (`floating-on-type`) remains the default and works from the bar, shortcuts and new
+  tabs; extension buttons stay in the URL bar.
+- **First Ctrl+T works after launch:** the startup guard now waits until Zen has actually
+  opened the URL bar popover (`breakout-extend` / `open`) before dismissing it — blurring it
+  on a bare focus made Zen swallow the first Ctrl+T — and reacts through a
+  `MutationObserver` so the floating sheet is closed before paint. Any real user input
+  anywhere (click, key, wheel, touch) now ends the guard, so clicking New Tab or opening
+  the URL bar yourself is never dismissed.
+
 ## 1.5.4 — 2026-12-31
 
 ### Changed

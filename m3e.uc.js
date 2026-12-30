@@ -1297,20 +1297,14 @@ ${pageRules}`;
     update();
   }
 
-  // Startup: Zen can restore a window onto an empty New Tab, focus the URL bar there
-  // ("Search…") and leave the window on that blank page. The fork wants the window to
-  // open on that empty page WITHOUT the search/URL field:
-  //  * setupStartupEmptyState() marks the window while its startup tab is blank; CSS hides
-  //    the URL bar for that state. The mark is dropped as soon as the user interacts
-  //    (click, key, wheel, …) or a real page/tab becomes selected, so normal behaviour
-  //    returns.
-  //  * the URL-bar guard dismisses a URL bar (floating or docked) that Zen focuses on its
-  //    own during startup. Only a gesture on the URL bar itself (click in it) or a key
-  //    press while it has focus / a shortcut that opens it (Ctrl+L, F6, …) hands control
-  //    to the user; clicking the page or sidebar, scrolling or synthetic events do not
-  //    cancel it. This works in every `zen.urlbar.behavior` mode, so the special floating
-  //    search is available normally while the empty startup window stays quiet.
-  // Both are off only when m3e.dismiss-startup-urlbar is unchecked.
+  // Startup: Zen focuses the URL bar when it restores a window on an empty New Tab, which
+  // in the floating-search modes opens the search sheet immediately. The fork keeps
+  // the docked URL bar visible but dismisses that initial focus/floating sheet, so the
+  // window opens quietly; the user can then click the bar or press a URL-bar shortcut
+  // (Ctrl/Cmd+L/K, Alt+D, F6) or open a new tab to get the floating search. Only a gesture
+  // on the URL bar itself (click in it) or any real key press hands control to the user;
+  // clicking elsewhere, scrolling or synthetic events do not cancel the guard.
+  // Controlled by m3e.dismiss-startup-urlbar (on by default).
   const PREF_DISMISS_STARTUP = "m3e.dismiss-startup-urlbar";
   const dismissStartupEnabled = () => {
     try {
@@ -1320,146 +1314,62 @@ ${pageRules}`;
     }
   };
 
-  function setupStartupEmptyState() {
-    if (!dismissStartupEnabled()) return;
-    const root = document.documentElement;
-    const attr = "m3e-startup-empty";
-    const started = Date.now();
-    let done = false;
-    let poll = 0;
-    const pointerEvents = ["pointerdown", "mousedown", "touchstart", "wheel"];
-    const stop = () => {
-      if (done) return;
-      done = true;
-      clearTimeout(poll);
-      root.removeAttribute(attr);
-      for (const type of pointerEvents) window.removeEventListener(type, onPointer, true);
-      window.removeEventListener("keydown", onKey, true);
-      gBrowser.tabContainer.removeEventListener("TabSelect", onSelect);
-      window.removeEventListener("unload", stop);
-    };
-    // A real click/touch/wheel ends the empty startup shield; synthetic events do not.
-    const onPointer = (e) => {
-      if (e.isTrusted) stop();
-    };
-    // Typing at startup should go where it would go on a normal new tab: open the URL bar,
-    // focus it and keep the typed character. Only actual typing keys (and the shortcuts
-    // that open the URL bar: Ctrl/Cmd+L/K, Alt+D, F6) leave the empty state; stray
-    // Shift/Escape/arrow presses keep the window empty. Synthetic events are ignored.
-    const onKey = (e) => {
-      if (!e.isTrusted || done) return;
-      const printable = e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
-      const shortcut = ((e.ctrlKey || e.metaKey) && ["l", "k"].includes(e.key.toLowerCase())) ||
-        e.key === "F6" || (e.altKey && e.key.toLowerCase() === "d");
-      if (!printable && !shortcut) return;
-      stop();
-      if (printable) {
-        e.preventDefault();
-        e.stopPropagation();
-        try {
-          gURLBar.focus();
-          gURLBar.search(e.key);
-        } catch {}
-      }
-    };
-    // Once startup has settled on the empty tab, only a different (real) tab ends it.
-    const onSelect = () => {
-      if (done) return;
-      if (!startupTabIsBlank(gBrowser.selectedTab)) stop();
-    };
-    const watchTabsOnly = () => {
-      clearTimeout(poll);
-      poll = 0;
-      gBrowser.tabContainer.addEventListener("TabSelect", onSelect);
-    };
-    const tick = () => {
-      poll = 0;
-      if (done) return;
-      const blank = startupTabIsBlank(gBrowser.selectedTab);
-      if (blank) root.setAttribute(attr, "");
-      else root.removeAttribute(attr);
-      const settled = !!window.gZenStartup?.isReady || Date.now() - started > 3000;
-      if (settled) {
-        if (blank) watchTabsOnly();
-        else stop();
-        return;
-      }
-      if (Date.now() - started > 10000) {
-        if (blank) watchTabsOnly();
-        else stop();
-        return;
-      }
-      poll = setTimeout(tick, 100);
-    };
-    for (const type of pointerEvents) window.addEventListener(type, onPointer, { capture: true, passive: true });
-    window.addEventListener("keydown", onKey, { capture: true, passive: false });
-    window.addEventListener("unload", stop, { once: true });
-    poll = setTimeout(tick, 0);
-  }
-
-  function startupTabIsBlank(tab) {
-    try {
-      if (tab.hasAttribute("zen-empty-tab")) return true;
-      const spec = tab.linkedBrowser?.currentURI?.spec || "";
-      return !spec || spec === "about:blank" || spec.startsWith("about:newtab") || spec.startsWith("about:home");
-    } catch {
-      return false;
-    }
-  }
-
   function setupStartupUrlbarGuard() {
     if (!dismissStartupEnabled()) return;
+    const bar = document.getElementById("urlbar");
+    if (!bar) return;
     let done = false;
     let poll = 0;
     const started = Date.now();
+    const userEvents = ["pointerdown", "mousedown", "keydown", "touchstart", "wheel"];
     const stop = () => {
       if (done) return;
       done = true;
       clearTimeout(poll);
-      window.removeEventListener("pointerdown", onPointer, true);
-      window.removeEventListener("mousedown", onPointer, true);
-      window.removeEventListener("keydown", onKey, true);
+      observer?.disconnect();
+      for (const type of userEvents) window.removeEventListener(type, onUser, true);
       window.removeEventListener("unload", stop);
     };
-    const urlbar = () => document.getElementById("urlbar");
-    const inUrlbar = (target) => {
-      const bar = urlbar();
-      return !!bar && !!target && (target === bar || bar.contains(target));
-    };
-    const onPointer = (e) => {
-      if (e.isTrusted && inUrlbar(e.target)) stop();
-    };
-    const onKey = (e) => {
+    // Any real user input (click in the page, a shortcut, the New Tab button, scrolling, …)
+    // hands control back to the user immediately; synthetic events do not.
+    const onUser = (e) => {
       if (e.isTrusted) stop();
+    };
+    const dismiss = () => {
+      try { bar.handleRevert(); } catch {}
+      try { bar.view.close(); } catch {}
+      try { gZenUIManager.onUrlbarClose(); } catch {}
+      try { bar.blur(); } catch {}
+      try { gBrowser.selectedBrowser.focus(); } catch {}
     };
     const tick = () => {
       poll = 0;
       if (done) return;
-      const bar = urlbar();
-      const open = bar && (bar.focused || bar.hasAttribute("breakout-extend") ||
-        bar.hasAttribute("open") || bar.matches(":focus-within"));
-      if (open) {
-        try { bar.handleRevert(); } catch {}
-        try { bar.view.close(); } catch {}
-        try { gZenUIManager.onUrlbarClose(); } catch {}
-        try { bar.blur(); } catch {}
-        try { gBrowser.selectedBrowser.focus(); } catch {}
-        // Keep watching: Zen can focus the URL bar again if session restore finishes late.
-      }
+      // Only dismiss once Zen has actually opened the URL bar (breakout-extend/open). A bare
+      // focus that happens while the popover is still being set up must be left to finish;
+      // blurring it mid-open makes Zen swallow the next Ctrl+T.
+      const open = bar.hasAttribute("breakout-extend") || bar.hasAttribute("open");
+      if (open) dismiss();
       if (Date.now() - started > 30000) { stop(); return; }
       poll = setTimeout(tick, 100);
     };
-    window.addEventListener("pointerdown", onPointer, { capture: true, passive: true });
-    window.addEventListener("mousedown", onPointer, { capture: true, passive: true });
-    window.addEventListener("keydown", onKey, { capture: true, passive: true });
+    // Zen opening the popover triggers the dismissal at once (microtask, before paint), so
+    // the floating sheet never shows at startup; the polling tick is a fallback.
+    const observer = new MutationObserver(() => {
+      if (done) return;
+      if (bar.hasAttribute("breakout-extend") || bar.hasAttribute("open")) {
+        clearTimeout(poll);
+        tick();
+      }
+    });
+    observer.observe(bar, { attributes: true, attributeFilter: ["open", "breakout-extend", "zen-floating-urlbar"] });
+    for (const type of userEvents) window.addEventListener(type, onUser, { capture: true, passive: true });
     window.addEventListener("unload", stop, { once: true });
-    // The URL bar may already be focused by the time the script loads, or Zen focuses it
-    // later once the delayed startup / session restore settles: poll briefly for it.
-    poll = setTimeout(tick, 0);
+    // The URL bar may already be open by the time the script loads, or Zen opens it later
+    // once the delayed startup / session restore settles.
+    tick();
   }
-  // Run as soon as the script is evaluated, not on window load: a slow restored page can
-  // delay load while the empty startup tab and its focused URL bar are already shown.
-  try { setupStartupEmptyState(); } catch (e) { console.warn("[M3E] startup empty state unavailable", e); }
+  // Run as soon as the script is evaluated, not on window load.
   try { setupStartupUrlbarGuard(); } catch (e) { console.warn("[M3E] startup URL bar guard unavailable", e); }
 
   function init() {

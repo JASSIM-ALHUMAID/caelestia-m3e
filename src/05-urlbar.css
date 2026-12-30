@@ -1,25 +1,5 @@
 /* Docked URL field and floating search. */
 /* ---------- Docked ---------- */
-/* Startup on an empty New Tab: the script marks the window until the user interacts or a
-   real tab/page is selected; no URL/search field is shown on the blank startup page.
-   Collapse the bar's row instead of leaving an empty gap. Keep the nodes in layout with
-   their width (height/overflow only) so Zen's URL-bar overflow check still keeps extension
-   buttons inside the address bar instead of moving them to the overflow strip. */
-:root[m3e-startup-empty] :is(#nav-bar, #urlbar-container) {
-  height: 0 !important;
-  min-height: 0 !important;
-  max-height: 0 !important;
-  margin-block: 0 !important;
-  padding-block: 0 !important;
-  border-block-width: 0 !important;
-  overflow: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-:root[m3e-startup-empty] #zen-overflow-extensions-list {
-  display: none !important;
-}
-
 #urlbar:not([breakout-extend]) {
   & > .urlbar-background {
     background: var(--m3e-field) !important;

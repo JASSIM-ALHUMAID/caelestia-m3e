@@ -43,18 +43,15 @@ palette.
 
 **Floating search works normally** (`zen.urlbar.behavior = floating-on-type`, Zen's
 default: the special search sheet on shortcuts and new tabs; `float` makes it always float
-when clicking the bar, `default` never floats). The empty startup state below keeps it
-quiet at launch, whatever mode is chosen.
+when clicking the bar, `default` never floats).
 
-**Opening a window stays empty:** if the restored session starts on an empty New Tab, the
-window stays on that empty page and the sidebar URL/search field (and the stray extension
-strip beside it) is hidden — its row collapses completely, so Essentials sit right under
-the top buttons — and Zen's startup focus is dismissed even in floating mode. Start typing and the search opens focused (the floating
-search sheet when floating search is enabled) with your text; clicking, scrolling, a
-URL-bar shortcut (Ctrl/Cmd+L, Ctrl+K, Alt+D, F6), or a real tab/page selected brings the
-normal search/URL bar back. Non-typing keys (Shift, Escape, arrows, …) leave the empty page
-alone. This needs the mod's script and is controlled by `m3e.dismiss-startup-urlbar` (on by
-default).
+**Opening a window keeps the docked URL bar, without the overlay:** if the restored session
+starts on an empty New Tab, the window stays on that empty page with the normal docked URL
+bar visible in the sidebar. Zen's automatic URL-bar focus is dismissed, so the floating
+search sheet does not pop up at launch (in any `zen.urlbar.behavior` mode). Click the bar,
+press a URL-bar shortcut (Ctrl/Cmd+L, Ctrl+K, Alt+D, F6) or open a new tab and floating
+search works normally. This needs the mod's script and is controlled by
+`m3e.dismiss-startup-urlbar` (on by default).
 
 ## Requirements
 
@@ -226,7 +223,7 @@ All in **Settings → Sine → Caelestia M3 Expressive**.
 | `m3e.colour-source` | `auto`, `caelestia` or `matugen` (see above) |
 | `m3e.caelestia-path` | Caelestia scheme file (empty = default location) |
 | `m3e.font-scale` | UI font size: 100% (default), 110%, 115%, 120%, 125%, 130%, 135%, 140%, 145% or 150%. Scales every browser-chrome text (tab titles, URL bar, menus, panels, popups); web pages are untouched. 120–150% suits a 2560×1600 display running at scale 1. Works without the script. |
-| `m3e.dismiss-startup-urlbar` | start on an empty New Tab with the URL/search field hidden and startup focus dismissed until you type, click or open a page; works in every floating-search mode (default on; needs the script) |
+| `m3e.dismiss-startup-urlbar` | don't auto-open the floating search at launch: dismiss the URL-bar focus/floating sheet Zen opens at startup while keeping the docked URL bar visible; works in every floating-search mode (default on; needs the script) |
 | `m3e.scheme` | light/dark: follow the colour source (default), the system, or force one |
 | `m3e.palette` | set by the picker: a preset, your own, or empty for automatic |
 | `m3e.radius` | corners of every component, 0 to 1.5 (default 1) |
@@ -235,7 +232,7 @@ All in **Settings → Sine → Caelestia M3 Expressive**.
 | `m3e.compact-solid` | solid compact sidebar instead of blurring the page under it (off by default) |
 | `m3e.menu-tint` | menu tint: nearly solid (default), 85, 75 or 65% |
 | `m3e.compact-tint` | compact sidebar tint: 30, 45, 60 (default), 75 or 90% |
-| `zen.urlbar.behavior` | floating search: `floating-on-type` = on shortcuts and new tabs (default, Zen's default — the special search sheet); `float` = always, also when clicking the address bar; `default` = never, stay docked. The startup empty state keeps it quiet at launch in every mode |
+| `zen.urlbar.behavior` | floating search: `floating-on-type` = on shortcuts and new tabs (default, Zen's default — the special search sheet); `float` = always, also when clicking the address bar; `default` = never, stay docked. The startup guard keeps it from auto-opening at launch in every mode |
 | `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |
 | `m3e.search-show-suggestions` | show Zen's suggestions immediately on open and after clearing the field (off by default) |
 | `m3e.page-radius` | page corner radius (0–32 px); keep it ≤ your WM's corner radius minus the gap |
