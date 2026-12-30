@@ -615,6 +615,10 @@
 @media -moz-pref("m3e.font-scale", "1.2") { :root { --m3e-font-scale: 1.2; } }
 @media -moz-pref("m3e.font-scale", "1.25") { :root { --m3e-font-scale: 1.25; } }
 @media -moz-pref("m3e.font-scale", "1.3") { :root { --m3e-font-scale: 1.3; } }
+@media -moz-pref("m3e.font-scale", "1.35") { :root { --m3e-font-scale: 1.35; } }
+@media -moz-pref("m3e.font-scale", "1.4") { :root { --m3e-font-scale: 1.4; } }
+@media -moz-pref("m3e.font-scale", "1.45") { :root { --m3e-font-scale: 1.45; } }
+@media -moz-pref("m3e.font-scale", "1.5") { :root { --m3e-font-scale: 1.5; } }
 
 /* ===== 03-base.css ===== */
 /*

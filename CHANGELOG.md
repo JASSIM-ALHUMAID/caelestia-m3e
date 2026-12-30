@@ -33,10 +33,10 @@ based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tin
 ### Changed
 
 - **UI font size (`m3e.font-scale`):** a new Sine dropdown (100% default, 110, 115, 120,
-  125, 130%) scales every browser-chrome font size: tab titles, URL bar, menus, panels,
-  popups and media cards. All 45 hard-coded px font sizes now multiply
+  125, 130, 135, 140, 145, 150%) scales every browser-chrome font size: tab titles, URL
+  bar, menus, panels, popups and media cards. All 45 hard-coded px font sizes now multiply
   `--m3e-font-scale` (`calc(Npx * var(--m3e-font-scale, 1))`), picked live from the pref
-  with `@media -moz-pref` (no script needed); web pages are untouched. 120–130% is the
+  with `@media -moz-pref` (no script needed); web pages are untouched. 120–150% is the
   comfortable range for a 2560×1600 panel running at scale 1 with no text scaling.
 - **Floating search is off by default:** `zen.urlbar.behavior` now defaults to `default`
   (*Never — stay in the address bar*) instead of `floating-on-type`, so opening a window no
