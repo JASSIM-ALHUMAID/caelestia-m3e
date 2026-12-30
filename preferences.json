@@ -156,6 +156,39 @@
     ]
   },
   {
+    "type": "dropdown",
+    "property": "m3e.font-scale",
+    "label": "UI font size (scales tab titles, URL bar, menus and the rest of the browser chrome)",
+    "defaultValue": "1",
+    "placeholder": false,
+    "options": [
+      {
+        "label": "100% (default)",
+        "value": "1"
+      },
+      {
+        "label": "110%",
+        "value": "1.1"
+      },
+      {
+        "label": "115%",
+        "value": "1.15"
+      },
+      {
+        "label": "120%",
+        "value": "1.2"
+      },
+      {
+        "label": "125%",
+        "value": "1.25"
+      },
+      {
+        "label": "130%",
+        "value": "1.3"
+      }
+    ]
+  },
+  {
     "type": "separator",
     "label": "Page"
   },

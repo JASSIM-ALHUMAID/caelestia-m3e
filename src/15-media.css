@@ -154,13 +154,13 @@
   }
   & .zen-media-title {
     height: auto !important;
-    font-size: 17px !important;
+    font-size: calc(17px * var(--m3e-font-scale, 1)) !important;
     line-height: 1.25 !important;
     font-variation-settings: var(--m3e-type-title) !important;
   }
   & .zen-media-artist {
     opacity: 0.8 !important;
-    font-size: 12.5px !important;
+    font-size: calc(12.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-label) !important;
   }
 

@@ -98,7 +98,7 @@
   }
 
   & .tab-label {
-    font-size: 13px !important;
+    font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-body) !important;
     color: var(--m3-on-surface-variant) !important;
     /* Zen shifts the title up when it shows a sublabel ("Back to pinned url"): the
@@ -399,7 +399,7 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   display: block;
   order: -1;
   padding: 10px 12px 6px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1));
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption);
@@ -411,7 +411,7 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   display: block;
   order: -2;
   padding: 10px 12px 6px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1));
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption);
@@ -486,7 +486,7 @@ zen-folder {
       border-radius: calc(10px * var(--m3e-rs));
       background: var(--m3-tertiary-container);
       color: var(--m3-on-tertiary-container);
-      font-size: 11px;
+      font-size: calc(11px * var(--m3e-font-scale, 1));
       font-variation-settings: var(--m3e-type-condensed);
     }
     &:not([m3e-count])::after {
@@ -508,7 +508,7 @@ zen-folder {
     flex: 1 !important;
     min-width: 0 !important;
     margin: 0 !important;
-    font-size: 13.5px !important;
+    font-size: calc(13.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-title) !important;
     color: var(--m3-on-surface) !important;
   }
@@ -699,7 +699,7 @@ tab-group {
     white-space: nowrap;
     text-overflow: ellipsis;
     opacity: 0;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--m3e-font-scale, 1));
     font-variation-settings: var(--m3e-type-strong);
     transition: max-width var(--m3e-d) var(--m3e-spatial), opacity var(--m3e-d-effects) var(--m3e-effects), margin var(--m3e-d) var(--m3e-spatial);
   }
@@ -725,7 +725,7 @@ tab-group {
       width: 26px !important;
       height: 26px !important;
       line-height: 26px !important;
-      font-size: 14px !important;
+      font-size: calc(14px * var(--m3e-font-scale, 1)) !important;
       background: var(--m3-primary) !important;
       color: var(--m3-on-primary) !important;
       clip-path: var(--m3e-shape-cookie-9);

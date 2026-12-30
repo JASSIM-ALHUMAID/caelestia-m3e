@@ -409,6 +409,8 @@
      1 is the design; 0 squares everything. Pills and circles stay full from 1 up and
      flatten with the rest below it. */
   --m3e-rs: var(--m3e-radius, 1);
+  /* Font size factor for every chrome text size (m3e.font-scale, 100% by default). */
+  --m3e-font-scale: 1;
   --m3e-r-xs: calc(4px * var(--m3e-rs));
   --m3e-r-sm: calc(12px * var(--m3e-rs));
   --m3e-r-md: calc(17px * var(--m3e-rs));
@@ -606,6 +608,14 @@
   color-scheme: inherit !important;
 }
 
+/* UI font scale: every font-size below is multiplied by --m3e-font-scale. Pick a step in
+   Sine's settings (needs no script): useful on high-DPI displays at scale 1. */
+@media -moz-pref("m3e.font-scale", "1.1") { :root { --m3e-font-scale: 1.1; } }
+@media -moz-pref("m3e.font-scale", "1.15") { :root { --m3e-font-scale: 1.15; } }
+@media -moz-pref("m3e.font-scale", "1.2") { :root { --m3e-font-scale: 1.2; } }
+@media -moz-pref("m3e.font-scale", "1.25") { :root { --m3e-font-scale: 1.25; } }
+@media -moz-pref("m3e.font-scale", "1.3") { :root { --m3e-font-scale: 1.3; } }
+
 /* ===== 03-base.css ===== */
 /*
  * Base: typeface, window surface, icon buttons, tooltips, scrollbars.
@@ -728,7 +738,7 @@ tooltip:not([remote]),
   border: none !important;
   border-radius: var(--m3e-r-sm) !important;
   padding: 6px 10px !important;
-  font-size: 12px !important;
+  font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
   box-shadow: none !important;
 }
@@ -772,7 +782,7 @@ zen-sidebar-notification {
   color: var(--m3-on-surface) !important;
   border-radius: var(--m3e-r-lg) !important;
   outline: none !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--m3e-font-scale, 1)) !important;
 }
 
 /* ---------- No shadows anywhere: surfaces are told apart by tone, not elevation ---------- */
@@ -894,7 +904,7 @@ findbar,
   }
 
   & .tab-label {
-    font-size: 13px !important;
+    font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-body) !important;
     color: var(--m3-on-surface-variant) !important;
     /* Zen shifts the title up when it shows a sublabel ("Back to pinned url"): the
@@ -1195,7 +1205,7 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   display: block;
   order: -1;
   padding: 10px 12px 6px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1));
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption);
@@ -1207,7 +1217,7 @@ zen-folder > .tab-group-container > .tabbrowser-tab:nth-last-child(1 of .tabbrow
   display: block;
   order: -2;
   padding: 10px 12px 6px;
-  font-size: 10.5px;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1));
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption);
@@ -1282,7 +1292,7 @@ zen-folder {
       border-radius: calc(10px * var(--m3e-rs));
       background: var(--m3-tertiary-container);
       color: var(--m3-on-tertiary-container);
-      font-size: 11px;
+      font-size: calc(11px * var(--m3e-font-scale, 1));
       font-variation-settings: var(--m3e-type-condensed);
     }
     &:not([m3e-count])::after {
@@ -1304,7 +1314,7 @@ zen-folder {
     flex: 1 !important;
     min-width: 0 !important;
     margin: 0 !important;
-    font-size: 13.5px !important;
+    font-size: calc(13.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-title) !important;
     color: var(--m3-on-surface) !important;
   }
@@ -1495,7 +1505,7 @@ tab-group {
     white-space: nowrap;
     text-overflow: ellipsis;
     opacity: 0;
-    font-size: 12.5px;
+    font-size: calc(12.5px * var(--m3e-font-scale, 1));
     font-variation-settings: var(--m3e-type-strong);
     transition: max-width var(--m3e-d) var(--m3e-spatial), opacity var(--m3e-d-effects) var(--m3e-effects), margin var(--m3e-d) var(--m3e-spatial);
   }
@@ -1521,7 +1531,7 @@ tab-group {
       width: 26px !important;
       height: 26px !important;
       line-height: 26px !important;
-      font-size: 14px !important;
+      font-size: calc(14px * var(--m3e-font-scale, 1)) !important;
       background: var(--m3-primary) !important;
       color: var(--m3-on-primary) !important;
       clip-path: var(--m3e-shape-cookie-9);
@@ -1874,7 +1884,7 @@ tab-group {
   }
   & .urlbar-input {
     color: var(--m3-on-surface) !important;
-    font-size: 16px !important;
+    font-size: calc(16px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-label) !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -1994,7 +2004,7 @@ tab-group {
         top: -20px !important;
         inset-inline-start: 16px;
         margin: 0 !important;
-        font-size: 12px !important;
+        font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
         line-height: 16px;
         letter-spacing: 0.2px;
         font-variation-settings: var(--m3e-type-strong);
@@ -2017,14 +2027,14 @@ tab-group {
     }
     & .urlbarView-no-wrap { color: inherit !important; }
     & .urlbarView-title {
-      font-size: 15px !important;
+      font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
       line-height: 20px;
       font-variation-settings: var(--m3e-type-label) !important;
       color: inherit !important;
     }
     & .urlbarView-title strong { font-variation-settings: var(--m3e-type-strong) !important; }
     & .urlbarView-url {
-      font-size: 13px !important;
+      font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
       line-height: 18px;
       color: var(--m3-on-surface-variant) !important;
     }
@@ -2101,7 +2111,7 @@ tab-group {
         padding: 0 !important;
         opacity: 1 !important;
         color: var(--m3-primary) !important;
-        font-size: 14px !important;
+        font-size: calc(14px * var(--m3e-font-scale, 1)) !important;
         scale: none !important;
         transform: none !important;
         &::after { content: none !important; }
@@ -2110,7 +2120,7 @@ tab-group {
         content: attr(m3e-when);
         margin-inline-end: 16px;
         flex: none;
-        font-size: 13px;
+        font-size: calc(13px * var(--m3e-font-scale, 1));
         color: var(--m3-on-surface-variant);
         pointer-events: none;
       }
@@ -2120,7 +2130,7 @@ tab-group {
         border-radius: calc(6px * var(--m3e-rs));
         background: var(--m3-surface);
         color: var(--m3-on-surface);
-        font-size: 12px;
+        font-size: calc(12px * var(--m3e-font-scale, 1));
         font-variation-settings: var(--m3e-type-strong);
       }
       @media (max-width: 500px) {
@@ -2162,7 +2172,7 @@ tab-group {
   background: var(--m3-surface-container) !important;
   color: var(--m3-on-surface) !important;
   font-family: var(--m3e-font) !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
 
   &[valign="bottom"] { translate: 0 5px; }
@@ -2201,7 +2211,7 @@ tab-group {
   padding: 4px 6px 10px !important;
 }
 #urlbar .search-panel-one-offs-header-label {
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-caption) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -2279,7 +2289,7 @@ menupopup > :is(menuitem, menu) {
   gap: 10px;
   background: var(--m3e-row) !important;
   border-radius: calc(16px * var(--m3e-rs)) !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion), font-variation-settings var(--m3e-d) var(--m3e-spatial) !important;
 
@@ -2339,7 +2349,7 @@ menupopup > :is(menuitem, menu) {
   & .menu-accel,
   & .menu-accel-container {
     color: var(--m3-on-surface-variant) !important;
-    font-size: 11.5px !important;
+    font-size: calc(11.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-condensed) !important;
     opacity: 0.85;
   }
@@ -2443,7 +2453,7 @@ menupopup > menuseparator {
 /* Captions inside menus ("Recent Chats" …). */
 menupopup > menucaption,
 menupopup > .recent-chats-header {
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption) !important;
@@ -2554,7 +2564,7 @@ panelview .subviewbutton:not(#appMenu-zoom-controls, #appMenu-zoom-controls > .s
   }
   & .subviewbutton-shortcut,
   & .panel-banner-item-shortcut {
-    font-size: 11.5px !important;
+    font-size: calc(11.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-condensed) !important;
     color: var(--m3-on-surface-variant) !important;
   }
@@ -2597,7 +2607,7 @@ panelview .panel-subview-body {
 .panel-header > .panel-header-title,
 .panel-header > label,
 #unified-extensions-view .panel-header h1 {
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-display) !important;
 }
 
@@ -2728,14 +2738,14 @@ findbar {
   }
   & checkbox {
     margin: 0 0 0 8px !important;
-    font-size: 12px !important;
+    font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   }
   & .findbar-closebutton {
     margin: 1px 0 0 4px !important;
   }
   & .findbar-label,
   & .findbar-find-status {
-    font-size: 12px !important;
+    font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
     color: var(--m3-on-surface-variant) !important;
   }
   & .findbar-textbox {
@@ -2812,7 +2822,7 @@ findbar {
   border-radius: var(--m3e-r-pill) !important;
   outline: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
   outline-offset: -1px;
-  font-size: 12px !important;
+  font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
 }
 /* It rises in and fades out. Zen hides the panel at the first transitionend while it is
@@ -3198,7 +3208,7 @@ zen-library {
   margin: 0 !important;
   padding: 0 9px 0 var(--m3e-lib-tab-start) !important;
   color: var(--m3-on-surface-variant);
-  font-size: 13px;
+  font-size: calc(13px * var(--m3e-font-scale, 1));
   font-variation-settings: var(--m3e-type-label);
   transition:
     var(--m3e-color-motion),
@@ -3354,7 +3364,7 @@ zen-library[customizing] .zen-library-tab {
   }
 }
 .zen-library-filter-header h2 {
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-display) !important;
 }
 .zen-library-filter-done {
@@ -3364,7 +3374,7 @@ zen-library[customizing] .zen-library-tab {
   font-variation-settings: var(--m3e-type-strong) !important;
 }
 .zen-library-filter-group h3 {
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption) !important;
@@ -3399,7 +3409,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-group h3 {
   margin: 14px 10px 6px !important;
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption) !important;
@@ -3436,7 +3446,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-row-subtitle,
 .zen-library-download-url {
-  font-size: 12px !important;
+  font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-condensed) !important;
   color: var(--m3-on-surface-variant) !important;
   opacity: 1 !important;
@@ -3462,7 +3472,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-space-name,
 .zen-library-space-name-input {
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-display) !important;
 }
 
@@ -3716,7 +3726,7 @@ zen-library[customizing] .zen-library-tab {
 #zen-unified-site-data-panel .zen-site-data-section-header {
   align-items: center;
   & > label:first-child {
-    font-size: 10.5px !important;
+    font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-variation-settings: var(--m3e-type-caption) !important;
@@ -3729,7 +3739,7 @@ zen-library[customizing] .zen-library-tab {
     border-radius: calc(12px * var(--m3e-rs)) !important;
     background: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
-    font-size: 11px !important;
+    font-size: calc(11px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-strong) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
     &:hover {
@@ -4341,13 +4351,13 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   }
   & .zen-media-title {
     height: auto !important;
-    font-size: 17px !important;
+    font-size: calc(17px * var(--m3e-font-scale, 1)) !important;
     line-height: 1.25 !important;
     font-variation-settings: var(--m3e-type-title) !important;
   }
   & .zen-media-artist {
     opacity: 0.8 !important;
-    font-size: 12.5px !important;
+    font-size: calc(12.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-label) !important;
   }
 
@@ -4691,7 +4701,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
     padding: 14px 12px 4px 20px !important;
     & h1 {
       margin: 0 !important;
-      font-size: 16px !important;
+      font-size: calc(16px * var(--m3e-font-scale, 1)) !important;
       font-variation-settings: var(--m3e-type-display) !important;
       color: var(--m3-on-surface) !important;
     }
@@ -4750,7 +4760,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   max-width: calc(100% - 36px);
   margin: 11px 0 0 20px !important;  /* beats the inline margins the panel script sets */
   pointer-events: none;
-  font-size: 11.5px !important;
+  font-size: calc(11.5px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
   color: var(--m3-on-surface-variant) !important;
   white-space: nowrap;
@@ -4790,7 +4800,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   }
   /* The language label is in the menulist's shadow tree; it inherits these (::part()
      doesn't work from Sine's user sheet). */
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-strong) !important;
 
   &[open="true"] {
@@ -4907,7 +4917,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
     margin: 0 !important;
     padding-inline: 16px !important;
     border-radius: var(--m3e-r-full) !important;
-    font-size: 13.5px !important;
+    font-size: calc(13.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-label) !important;
     transition: var(--m3e-color-motion), outline-color var(--m3e-d-effects) var(--m3e-effects), scale var(--m3e-d-fast) var(--m3e-spatial-fast) !important;
     &:not([disabled]):hover:active { scale: 0.97; }
@@ -5003,7 +5013,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   background: var(--m3-surface-container) !important;
   color: var(--m3-on-surface) !important;
   color-scheme: var(--m3e-scheme) !important;
-  font-size: 13.5px !important;
+  font-size: calc(13.5px * var(--m3e-font-scale, 1)) !important;
   -moz-window-dragging: no-drag !important;
 
   &[open] {
@@ -5028,7 +5038,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   }
   & h1 {
     margin: 0 !important;
-    font-size: 22px !important;
+    font-size: calc(22px * var(--m3e-font-scale, 1)) !important;
     line-height: 1.2 !important;
     font-weight: normal !important;
     font-variation-settings: var(--m3e-type-display) !important;
@@ -5259,7 +5269,7 @@ panel[type="arrow"][m3e-open] panelview[current] > * {
   & .m3e-d-name {
     overflow: hidden !important;
     padding-inline: 4px !important;
-    font-size: 12.5px !important;
+    font-size: calc(12.5px * var(--m3e-font-scale, 1)) !important;
     text-overflow: ellipsis !important;
     line-height: 1.3 !important;
   }

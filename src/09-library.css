@@ -61,7 +61,7 @@ zen-library {
   margin: 0 !important;
   padding: 0 9px 0 var(--m3e-lib-tab-start) !important;
   color: var(--m3-on-surface-variant);
-  font-size: 13px;
+  font-size: calc(13px * var(--m3e-font-scale, 1));
   font-variation-settings: var(--m3e-type-label);
   transition:
     var(--m3e-color-motion),
@@ -217,7 +217,7 @@ zen-library[customizing] .zen-library-tab {
   }
 }
 .zen-library-filter-header h2 {
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-display) !important;
 }
 .zen-library-filter-done {
@@ -227,7 +227,7 @@ zen-library[customizing] .zen-library-tab {
   font-variation-settings: var(--m3e-type-strong) !important;
 }
 .zen-library-filter-group h3 {
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption) !important;
@@ -262,7 +262,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-group h3 {
   margin: 14px 10px 6px !important;
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption) !important;
@@ -299,7 +299,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-row-subtitle,
 .zen-library-download-url {
-  font-size: 12px !important;
+  font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-condensed) !important;
   color: var(--m3-on-surface-variant) !important;
   opacity: 1 !important;
@@ -325,7 +325,7 @@ zen-library[customizing] .zen-library-tab {
 }
 .zen-library-space-name,
 .zen-library-space-name-input {
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-display) !important;
 }
 

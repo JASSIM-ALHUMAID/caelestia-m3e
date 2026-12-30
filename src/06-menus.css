@@ -35,7 +35,7 @@ menupopup > :is(menuitem, menu) {
   gap: 10px;
   background: var(--m3e-row) !important;
   border-radius: calc(16px * var(--m3e-rs)) !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
   transition: var(--m3e-shape-motion), var(--m3e-color-motion), font-variation-settings var(--m3e-d) var(--m3e-spatial) !important;
 
@@ -95,7 +95,7 @@ menupopup > :is(menuitem, menu) {
   & .menu-accel,
   & .menu-accel-container {
     color: var(--m3-on-surface-variant) !important;
-    font-size: 11.5px !important;
+    font-size: calc(11.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-condensed) !important;
     opacity: 0.85;
   }
@@ -199,7 +199,7 @@ menupopup > menuseparator {
 /* Captions inside menus ("Recent Chats" …). */
 menupopup > menucaption,
 menupopup > .recent-chats-header {
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-variation-settings: var(--m3e-type-caption) !important;

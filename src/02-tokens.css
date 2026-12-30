@@ -24,6 +24,8 @@
      1 is the design; 0 squares everything. Pills and circles stay full from 1 up and
      flatten with the rest below it. */
   --m3e-rs: var(--m3e-radius, 1);
+  /* Font size factor for every chrome text size (m3e.font-scale, 100% by default). */
+  --m3e-font-scale: 1;
   --m3e-r-xs: calc(4px * var(--m3e-rs));
   --m3e-r-sm: calc(12px * var(--m3e-rs));
   --m3e-r-md: calc(17px * var(--m3e-rs));
@@ -220,3 +222,11 @@
 :root :is(#navigator-toolbox, toolbar, menupopup, panel, #urlbar) {
   color-scheme: inherit !important;
 }
+
+/* UI font scale: every font-size below is multiplied by --m3e-font-scale. Pick a step in
+   Sine's settings (needs no script): useful on high-DPI displays at scale 1. */
+@media -moz-pref("m3e.font-scale", "1.1") { :root { --m3e-font-scale: 1.1; } }
+@media -moz-pref("m3e.font-scale", "1.15") { :root { --m3e-font-scale: 1.15; } }
+@media -moz-pref("m3e.font-scale", "1.2") { :root { --m3e-font-scale: 1.2; } }
+@media -moz-pref("m3e.font-scale", "1.25") { :root { --m3e-font-scale: 1.25; } }
+@media -moz-pref("m3e.font-scale", "1.3") { :root { --m3e-font-scale: 1.3; } }

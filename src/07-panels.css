@@ -51,7 +51,7 @@ panelview .subviewbutton:not(#appMenu-zoom-controls, #appMenu-zoom-controls > .s
   }
   & .subviewbutton-shortcut,
   & .panel-banner-item-shortcut {
-    font-size: 11.5px !important;
+    font-size: calc(11.5px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-condensed) !important;
     color: var(--m3-on-surface-variant) !important;
   }
@@ -94,7 +94,7 @@ panelview .panel-subview-body {
 .panel-header > .panel-header-title,
 .panel-header > label,
 #unified-extensions-view .panel-header h1 {
-  font-size: 15px !important;
+  font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-display) !important;
 }
 
@@ -225,14 +225,14 @@ findbar {
   }
   & checkbox {
     margin: 0 0 0 8px !important;
-    font-size: 12px !important;
+    font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   }
   & .findbar-closebutton {
     margin: 1px 0 0 4px !important;
   }
   & .findbar-label,
   & .findbar-find-status {
-    font-size: 12px !important;
+    font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
     color: var(--m3-on-surface-variant) !important;
   }
   & .findbar-textbox {
@@ -309,7 +309,7 @@ findbar {
   border-radius: var(--m3e-r-pill) !important;
   outline: 1px solid color-mix(in srgb, var(--m3-outline-variant) 45%, transparent);
   outline-offset: -1px;
-  font-size: 12px !important;
+  font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
 }
 /* It rises in and fades out. Zen hides the panel at the first transitionend while it is

@@ -72,7 +72,7 @@
 #zen-unified-site-data-panel .zen-site-data-section-header {
   align-items: center;
   & > label:first-child {
-    font-size: 10.5px !important;
+    font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-variation-settings: var(--m3e-type-caption) !important;
@@ -85,7 +85,7 @@
     border-radius: calc(12px * var(--m3e-rs)) !important;
     background: var(--m3-secondary-container) !important;
     color: var(--m3-on-secondary-container) !important;
-    font-size: 11px !important;
+    font-size: calc(11px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-strong) !important;
     transition: var(--m3e-shape-motion), var(--m3e-color-motion) !important;
     &:hover {

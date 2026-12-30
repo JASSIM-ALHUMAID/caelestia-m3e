@@ -23,7 +23,7 @@
   background: var(--m3-surface-container) !important;
   color: var(--m3-on-surface) !important;
   color-scheme: var(--m3e-scheme) !important;
-  font-size: 13.5px !important;
+  font-size: calc(13.5px * var(--m3e-font-scale, 1)) !important;
   -moz-window-dragging: no-drag !important;
 
   &[open] {
@@ -48,7 +48,7 @@
   }
   & h1 {
     margin: 0 !important;
-    font-size: 22px !important;
+    font-size: calc(22px * var(--m3e-font-scale, 1)) !important;
     line-height: 1.2 !important;
     font-weight: normal !important;
     font-variation-settings: var(--m3e-type-display) !important;
@@ -279,7 +279,7 @@
   & .m3e-d-name {
     overflow: hidden !important;
     padding-inline: 4px !important;
-    font-size: 12.5px !important;
+    font-size: calc(12.5px * var(--m3e-font-scale, 1)) !important;
     text-overflow: ellipsis !important;
     line-height: 1.3 !important;
   }

@@ -146,7 +146,7 @@
   }
   & .urlbar-input {
     color: var(--m3-on-surface) !important;
-    font-size: 16px !important;
+    font-size: calc(16px * var(--m3e-font-scale, 1)) !important;
     font-variation-settings: var(--m3e-type-label) !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -266,7 +266,7 @@
         top: -20px !important;
         inset-inline-start: 16px;
         margin: 0 !important;
-        font-size: 12px !important;
+        font-size: calc(12px * var(--m3e-font-scale, 1)) !important;
         line-height: 16px;
         letter-spacing: 0.2px;
         font-variation-settings: var(--m3e-type-strong);
@@ -289,14 +289,14 @@
     }
     & .urlbarView-no-wrap { color: inherit !important; }
     & .urlbarView-title {
-      font-size: 15px !important;
+      font-size: calc(15px * var(--m3e-font-scale, 1)) !important;
       line-height: 20px;
       font-variation-settings: var(--m3e-type-label) !important;
       color: inherit !important;
     }
     & .urlbarView-title strong { font-variation-settings: var(--m3e-type-strong) !important; }
     & .urlbarView-url {
-      font-size: 13px !important;
+      font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
       line-height: 18px;
       color: var(--m3-on-surface-variant) !important;
     }
@@ -373,7 +373,7 @@
         padding: 0 !important;
         opacity: 1 !important;
         color: var(--m3-primary) !important;
-        font-size: 14px !important;
+        font-size: calc(14px * var(--m3e-font-scale, 1)) !important;
         scale: none !important;
         transform: none !important;
         &::after { content: none !important; }
@@ -382,7 +382,7 @@
         content: attr(m3e-when);
         margin-inline-end: 16px;
         flex: none;
-        font-size: 13px;
+        font-size: calc(13px * var(--m3e-font-scale, 1));
         color: var(--m3-on-surface-variant);
         pointer-events: none;
       }
@@ -392,7 +392,7 @@
         border-radius: calc(6px * var(--m3e-rs));
         background: var(--m3-surface);
         color: var(--m3-on-surface);
-        font-size: 12px;
+        font-size: calc(12px * var(--m3e-font-scale, 1));
         font-variation-settings: var(--m3e-type-strong);
       }
       @media (max-width: 500px) {
@@ -434,7 +434,7 @@
   background: var(--m3-surface-container) !important;
   color: var(--m3-on-surface) !important;
   font-family: var(--m3e-font) !important;
-  font-size: 13px !important;
+  font-size: calc(13px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-label) !important;
 
   &[valign="bottom"] { translate: 0 5px; }
@@ -473,7 +473,7 @@
   padding: 4px 6px 10px !important;
 }
 #urlbar .search-panel-one-offs-header-label {
-  font-size: 10.5px !important;
+  font-size: calc(10.5px * var(--m3e-font-scale, 1)) !important;
   font-variation-settings: var(--m3e-type-caption) !important;
   text-transform: uppercase;
   letter-spacing: 0.1em;
