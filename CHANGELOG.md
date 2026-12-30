@@ -36,6 +36,14 @@ based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tin
   (*Never — stay in the address bar*) instead of `floating-on-type`, so opening a window no
   longer pops the floating search overlay. The Sine preference *Floating search* still
   offers all three behaviours. Existing profiles: set it there or in `about:config`.
+- **Windows open on a page, not on an empty New Tab / focused "Search…" field:** when a
+  restored session starts on an empty New Tab, `m3e.uc.js` selects the most recently used
+  real tab (`lastAccessed`) and shows its URL immediately while it loads; a URL bar Zen
+  focuses by itself during startup is dismissed. The guard only yields to a click/key press
+  aimed at the URL bar (or a shortcut that opens it), ignores synthetic events and clicks
+  elsewhere, and stays active through a late session restore. Controlled by
+  `m3e.dismiss-startup-urlbar` (default on; needs the script; inactive when
+  `zen.urlbar.behavior` is set to a floating behaviour).
 - **Unloaded tabs are black & white blocks:** pending tabs no longer use the palette. Their
   row is a neutral black in dark mode / white in light mode, the label is neutral, and the
   favicon turns grayscale; the selected tab is unaffected. `m3e.dim-unloaded` now fades them

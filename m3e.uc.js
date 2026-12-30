@@ -1297,6 +1297,145 @@ ${pageRules}`;
     update();
   }
 
+  // Startup: Zen restores windows onto an empty New Tab when that was the selected tab
+  // at shutdown, focuses the URL bar there ("Search…") and leaves the window on a blank
+  // page. The fork wants a window to open on a page instead:
+  //  * pickStartupTab() switches from that initial empty tab to the most recently used
+  //    real tab (only while that startup tab is still selected and no input happened);
+  //  * the URL-bar guard dismisses a URL bar that Zen focuses on its own during startup.
+  //    Only a gesture on the URL bar itself (click in it) or a key press while it has
+  //    focus / a shortcut that opens it (Ctrl+L, F6, …) hands control to the user;
+  //    clicking the page or sidebar, scrolling or synthetic events do not cancel it.
+  // Both are off when the floating search behaviours are chosen on purpose, or when
+  // m3e.dismiss-startup-urlbar is unchecked.
+  const PREF_DISMISS_STARTUP = "m3e.dismiss-startup-urlbar";
+  const dismissStartupEnabled = () => {
+    try {
+      return Services.prefs.getBoolPref(PREF_DISMISS_STARTUP, true) &&
+        Services.prefs.getStringPref("zen.urlbar.behavior", "default") === "default";
+    } catch {
+      return false;
+    }
+  };
+
+  function setupStartupTabPick() {
+    if (!dismissStartupEnabled()) return;
+    // Zen can replace the startup empty tab with a fresh one while it initialises, so
+    // watch the selected tab's state rather than a specific tab object.
+    if (!startupTabIsBlank(gBrowser.selectedTab)) return;
+    let done = false;
+    let poll = 0;
+    let realSince = 0;
+    const started = Date.now();
+    const stop = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(poll);
+      window.removeEventListener("unload", stop);
+    };
+    const tick = () => {
+      poll = 0;
+      if (done) return;
+      const selected = gBrowser.selectedTab;
+      if (!startupTabIsBlank(selected)) { stop(); return; }   // Zen or the user chose a real tab
+      const candidates = [...gBrowser.tabs].filter((t) =>
+        t !== selected && !t.hidden && !startupTabIsBlank(t));
+      if (candidates.length) {
+        if (!realSince) realSince = Date.now();
+        const settled = window.gZenStartup?.isReady || Date.now() - realSince > 1000;
+        if (settled) {
+          const best = candidates.reduce((a, b) =>
+            (b.lastAccessed || 0) > (a.lastAccessed || 0) ? b : a);
+          let targetURI = "";
+          try { targetURI = best.linkedBrowser?.currentURI?.spec || ""; } catch {}
+          stop();
+          try { gBrowser.selectedTab = best; } catch {}
+          // The chosen tab is usually still pending, so the URL bar would show its empty
+          // placeholder ("Search…") while the page starts loading: show the restored URL
+          // straight away instead; the URL bar updates normally once the page commits.
+          try {
+            if (!gURLBar.focused && targetURI && targetURI !== "about:blank") {
+              gURLBar.value = targetURI;
+            }
+          } catch {}
+          return;
+        }
+      } else {
+        realSince = 0;
+      }
+      if (Date.now() - started > 8000) { stop(); return; }
+      poll = setTimeout(tick, 100);
+    };
+    window.addEventListener("unload", stop, { once: true });
+    poll = setTimeout(tick, 0);
+  }
+
+  function startupTabIsBlank(tab) {
+    try {
+      if (tab.hasAttribute("zen-empty-tab")) return true;
+      const spec = tab.linkedBrowser?.currentURI?.spec || "";
+      return !spec || spec === "about:blank" || spec.startsWith("about:newtab") || spec.startsWith("about:home");
+    } catch {
+      return false;
+    }
+  }
+
+  function setupStartupUrlbarGuard() {
+    if (!dismissStartupEnabled()) return;
+    let done = false;
+    let poll = 0;
+    const started = Date.now();
+    const stop = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(poll);
+      window.removeEventListener("pointerdown", onPointer, true);
+      window.removeEventListener("mousedown", onPointer, true);
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("unload", stop);
+    };
+    const urlbar = () => document.getElementById("urlbar");
+    const inUrlbar = (target) => {
+      const bar = urlbar();
+      return !!bar && !!target && (target === bar || bar.contains(target));
+    };
+    const onPointer = (e) => {
+      if (e.isTrusted && inUrlbar(e.target)) stop();
+    };
+    const onKey = (e) => {
+      if (!e.isTrusted) return;
+      if (inUrlbar(e.target) || e.ctrlKey || e.metaKey || e.altKey || e.key === "F6") stop();
+    };
+    const tick = () => {
+      poll = 0;
+      if (done) return;
+      const bar = urlbar();
+      const open = bar && (bar.focused || bar.hasAttribute("breakout-extend") ||
+        bar.hasAttribute("open") || bar.matches(":focus-within"));
+      if (open) {
+        try { bar.handleRevert(); } catch {}
+        try { bar.view.close(); } catch {}
+        try { gZenUIManager.onUrlbarClose(); } catch {}
+        try { bar.blur(); } catch {}
+        try { gBrowser.selectedBrowser.focus(); } catch {}
+        // Keep watching: Zen can focus the URL bar again if session restore finishes late.
+      }
+      if (Date.now() - started > 30000) { stop(); return; }
+      poll = setTimeout(tick, 100);
+    };
+    window.addEventListener("pointerdown", onPointer, { capture: true, passive: true });
+    window.addEventListener("mousedown", onPointer, { capture: true, passive: true });
+    window.addEventListener("keydown", onKey, { capture: true, passive: true });
+    window.addEventListener("unload", stop, { once: true });
+    // The URL bar may already be focused by the time the script loads, or Zen focuses it
+    // later once the delayed startup / session restore settles: poll briefly for it.
+    poll = setTimeout(tick, 0);
+  }
+  // Run as soon as the script is evaluated, not on window load: a slow restored page can
+  // delay load while the empty startup tab and its focused URL bar are already shown.
+  try { setupStartupTabPick(); } catch (e) { console.warn("[M3E] startup tab pick unavailable", e); }
+  try { setupStartupUrlbarGuard(); } catch (e) { console.warn("[M3E] startup URL bar guard unavailable", e); }
+
   function init() {
     try { setupDesigner(); } catch (e) { console.warn("[M3E] picker unavailable", e); }
     refresh().then(syncPages).then(schedule);

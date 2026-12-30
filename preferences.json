@@ -96,6 +96,12 @@
   },
   {
     "type": "checkbox",
+    "property": "m3e.dismiss-startup-urlbar",
+    "label": "Open windows on the page, not on an empty New Tab / focused search field: open the most recent real tab at startup (needs the mod's script)",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
     "property": "m3e.search-dim-background",
     "label": "Dim the background instead of blurring it",
     "defaultValue": false
