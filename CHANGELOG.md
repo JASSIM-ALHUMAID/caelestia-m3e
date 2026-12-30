@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.5.4 — 2026-12-31
+
+### Changed
+
+- **Floating search is back, the startup window stays quiet:** `zen.urlbar.behavior`
+  defaults to `floating-on-type` again, so the M3E floating search sheet works normally on
+  shortcuts/new tabs (and `float` still works). The empty startup guard no longer requires
+  the docked mode: it runs in every behaviour, hiding the URL bar and dismissing/closing a
+  URL bar (including the floating sheet) that Zen focuses on its own at startup. Typing on
+  the empty startup page opens the floating search focused with the typed character;
+  Ctrl/Cmd+L, Ctrl+K, Alt+D and F6 reveal it through the normal shortcut path.
+  `m3e.dismiss-startup-urlbar` remains the on/off switch.
+- **No empty gap at startup:** the hidden URL bar row now collapses to zero height
+  (`#nav-bar` and `#urlbar-container` in the startup-empty state), so Essentials sit right
+  under the top buttons instead of leaving a blank 40 px strip. Only height/padding/overflow
+  are zeroed; the width stays in layout, so Zen's URL-bar overflow check keeps extension
+  buttons inside the address bar (they still return with the bar).
+
 ## 1.5.3 — 2026-12-31
 
 ### Changed

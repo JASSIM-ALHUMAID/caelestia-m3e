@@ -1304,17 +1304,17 @@ ${pageRules}`;
   //    the URL bar for that state. The mark is dropped as soon as the user interacts
   //    (click, key, wheel, …) or a real page/tab becomes selected, so normal behaviour
   //    returns.
-  //  * the URL-bar guard dismisses a URL bar that Zen focuses on its own during startup.
-  //    Only a gesture on the URL bar itself (click in it) or a key press while it has
-  //    focus / a shortcut that opens it (Ctrl+L, F6, …) hands control to the user;
-  //    clicking the page or sidebar, scrolling or synthetic events do not cancel it.
-  // Both are off when the floating search behaviours are chosen on purpose, or when
-  // m3e.dismiss-startup-urlbar is unchecked.
+  //  * the URL-bar guard dismisses a URL bar (floating or docked) that Zen focuses on its
+  //    own during startup. Only a gesture on the URL bar itself (click in it) or a key
+  //    press while it has focus / a shortcut that opens it (Ctrl+L, F6, …) hands control
+  //    to the user; clicking the page or sidebar, scrolling or synthetic events do not
+  //    cancel it. This works in every `zen.urlbar.behavior` mode, so the special floating
+  //    search is available normally while the empty startup window stays quiet.
+  // Both are off only when m3e.dismiss-startup-urlbar is unchecked.
   const PREF_DISMISS_STARTUP = "m3e.dismiss-startup-urlbar";
   const dismissStartupEnabled = () => {
     try {
-      return Services.prefs.getBoolPref(PREF_DISMISS_STARTUP, true) &&
-        Services.prefs.getStringPref("zen.urlbar.behavior", "default") === "default";
+      return Services.prefs.getBoolPref(PREF_DISMISS_STARTUP, true);
     } catch {
       return false;
     }

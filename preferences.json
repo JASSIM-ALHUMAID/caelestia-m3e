@@ -77,7 +77,7 @@
     "type": "dropdown",
     "property": "zen.urlbar.behavior",
     "label": "Floating search",
-    "defaultValue": "default",
+    "defaultValue": "floating-on-type",
     "placeholder": false,
     "options": [
       {
@@ -97,7 +97,7 @@
   {
     "type": "checkbox",
     "property": "m3e.dismiss-startup-urlbar",
-    "label": "Start an empty window without the URL/search field: stay on the empty New Tab and hide the URL bar until you interact or open a page (needs the mod's script)",
+    "label": "Start an empty window without the URL/search field: stay on the empty New Tab and hide the URL bar until you type, click or open a page (needs the mod's script)",
     "defaultValue": true
   },
   {
