@@ -35,7 +35,11 @@ based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tin
 - **Unloaded tabs are black & white blocks:** pending tabs no longer use the palette. Their
   row is a neutral black in dark mode / white in light mode, the label is neutral, and the
   favicon turns grayscale; the selected tab is unaffected. `m3e.dim-unloaded` now fades them
-  further (label/favicon) instead of doing the only dimming. Essentials keep their tiles.
+  further (label/favicon) instead of doing the only dimming. **Unloaded essentials are
+  included**, so their tiles turn neutral with grayscale favicons too.
+- **One line per tab row:** Zen's secondary label (`.zen-tab-sublabel`, e.g. "Back to pinned
+  url" or a live-folder subtitle) is hidden and the title is kept on its normal line
+  (`transform: none`), leaving only the regular tab title.
 - **Larger audio badge on essentials:** the playing/muted overlay on an essential tile is
   22 px with a 14 px glyph (was 16 px / 10 px), at the same corner centre.
 - `m3e.scheme` label now reads *Follow the colour source (Caelestia's or matugen's mode)*;

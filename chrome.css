@@ -897,6 +897,9 @@ findbar,
     font-size: 13px !important;
     font-variation-settings: var(--m3e-type-body) !important;
     color: var(--m3-on-surface-variant) !important;
+    /* Zen shifts the title up when it shows a sublabel ("Back to pinned url"): the
+       sublabel is hidden below, so keep the title on its normal, centred line. */
+    transform: none !important;
     transition:
       font-variation-settings var(--m3e-d) var(--m3e-spatial),
       color var(--m3e-d-effects) var(--m3e-effects) !important;
@@ -910,11 +913,10 @@ findbar,
     border-radius: calc(4px * var(--m3e-rs));
   }
 
+  /* One line per row: Zen's secondary line ("Back to pinned url", live-folder
+     subtitle) is hidden; the normal tab title stays alone. */
   & .zen-tab-sublabel {
-    font-size: 11px !important;
-    font-variation-settings: var(--m3e-type-condensed) !important;
-    color: inherit !important;
-    opacity: 0.75;
+    display: none !important;
   }
 
   /* The current tab: a pill in primary, its label gains weight; neighbours round in. */
@@ -3600,9 +3602,10 @@ zen-library[customizing] .zen-library-tab {
 
 /* ---------- Unloaded tabs: black & white ---------- */
 /* Pending tabs drop the palette: the row is a neutral black (dark mode) / white (light
-   mode) block, the label is neutral, and the favicon is grayscale. Loaded tabs therefore
-   keep the only colour in the list. The optional m3e.dim-unloaded pref fades them more. */
-#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected], [zen-essential]) {
+   mode) block, the label is neutral, and the favicon is grayscale. Essentials are tiles
+   too, so an unloaded essential becomes a black/white tile as well. Loaded tabs keep the
+   only colour in the list. The optional m3e.dim-unloaded pref fades them more. */
+#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected]) {
   & > .tab-stack > .tab-background {
     background: light-dark(#f1f1f1, #0b0b0b) !important;
   }
@@ -3614,10 +3617,6 @@ zen-library[customizing] .zen-library-tab {
   }
   &:hover .tab-label {
     color: light-dark(rgb(0 0 0 / 80%), rgb(255 255 255 / 80%)) !important;
-  }
-  & .zen-tab-sublabel {
-    color: light-dark(rgb(0 0 0 / 45%), rgb(255 255 255 / 45%)) !important;
-    opacity: 1 !important;
   }
   & .tab-icon-image {
     filter: grayscale(1) !important;
@@ -3632,7 +3631,7 @@ zen-library[customizing] .zen-library-tab {
   }
 }
 @media -moz-pref("m3e.dim-unloaded") {
-  #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected], [zen-essential]) {
+  #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected]) {
     & .tab-icon-image {
       opacity: 0.3 !important;
     }

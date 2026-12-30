@@ -101,6 +101,9 @@
     font-size: 13px !important;
     font-variation-settings: var(--m3e-type-body) !important;
     color: var(--m3-on-surface-variant) !important;
+    /* Zen shifts the title up when it shows a sublabel ("Back to pinned url"): the
+       sublabel is hidden below, so keep the title on its normal, centred line. */
+    transform: none !important;
     transition:
       font-variation-settings var(--m3e-d) var(--m3e-spatial),
       color var(--m3e-d-effects) var(--m3e-effects) !important;
@@ -114,11 +117,10 @@
     border-radius: calc(4px * var(--m3e-rs));
   }
 
+  /* One line per row: Zen's secondary line ("Back to pinned url", live-folder
+     subtitle) is hidden; the normal tab title stays alone. */
   & .zen-tab-sublabel {
-    font-size: 11px !important;
-    font-variation-settings: var(--m3e-type-condensed) !important;
-    color: inherit !important;
-    opacity: 0.75;
+    display: none !important;
   }
 
   /* The current tab: a pill in primary, its label gains weight; neighbours round in. */

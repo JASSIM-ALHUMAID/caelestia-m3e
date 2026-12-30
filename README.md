@@ -159,9 +159,11 @@ All of upstream zen-m3e's Material 3 Expressive interface, with Caelestia colour
   palette, light/dark mode and glass; selected text on websites gets a primary tint.
 - **Motion**: springs on shape and position, selection pops, folders dealing in, context
   menus growing from the click; reduced motion honoured; no shadows — surfaces separate by tone.
-- **Unloaded tabs** are neutral black (dark) / white (light) blocks with grayscale favicons,
-  so they stand apart from the palette-coloured loaded tabs. Audio-playing **essentials**
-  get a larger 22 px playing/muted badge on the favicon's corner.
+- **Unloaded tabs and unloaded essentials** are neutral black (dark) / white (light) blocks
+  with grayscale favicons, so they stand apart from the palette-coloured loaded ones.
+  Tab rows show only the normal one-line title (Zen's secondary *Back to pinned url* /
+  live-folder subtitle is hidden). Audio-playing **essentials** get a larger 22 px
+  playing/muted badge on the favicon's corner.
 - **Pick your own look** in *Palettes and corners*: 51 built-in palettes, light/dark, corner
   radius, custom palettes from a colour or JSON. *Automatic* returns to Caelestia / the
   colour source.
