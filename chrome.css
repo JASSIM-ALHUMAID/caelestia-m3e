@@ -1742,6 +1742,13 @@ tab-group {
 /* ===== 05-urlbar.css ===== */
 /* Docked URL field and floating search. */
 /* ---------- Docked ---------- */
+/* Startup on an empty New Tab: the script marks the window until the user interacts or a
+   real tab/page is selected; no URL/search field is shown on the blank startup page. The
+   overflow extensions list sits in the same strip and would otherwise show up alone. */
+:root[m3e-startup-empty] :is(#urlbar-container, #zen-overflow-extensions-list) {
+  display: none !important;
+}
+
 #urlbar:not([breakout-extend]) {
   & > .urlbar-background {
     background: var(--m3e-field) !important;

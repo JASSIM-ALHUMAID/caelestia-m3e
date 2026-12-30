@@ -46,12 +46,12 @@ opening a window doesn't pop the floating search overlay; the address bar stays 
 the sidebar. Pick *On shortcuts and new tabs* or *Always* under *Floating search* in Sine's
 settings if you want the overlay back.
 
-**Opening a window lands on a page:** if the restored session would start on an empty New
-Tab (Zen shows its empty "Search…" field there), the mod opens the most recently used real
-tab instead, and dismisses a URL bar that Zen focuses by itself during startup. This needs
-the mod's script and is controlled by `m3e.dismiss-startup-urlbar` (on by default); it only
-picks a tab while the startup tab is still the empty one, so a tab you open yourself is
-never replaced.
+**Opening a window stays empty:** if the restored session starts on an empty New Tab, the
+window stays on that empty page and the sidebar URL/search field (and the stray extension
+strip beside it) is hidden, so no "Search…" field greets you. As soon as you click, press a
+key, scroll, or a real tab/page is selected, the normal URL bar returns. This needs the
+mod's script and is controlled by `m3e.dismiss-startup-urlbar` (on by default); it is
+inactive when a floating-search behaviour is chosen.
 
 ## Requirements
 
@@ -223,7 +223,7 @@ All in **Settings → Sine → Caelestia M3 Expressive**.
 | `m3e.colour-source` | `auto`, `caelestia` or `matugen` (see above) |
 | `m3e.caelestia-path` | Caelestia scheme file (empty = default location) |
 | `m3e.font-scale` | UI font size: 100% (default), 110%, 115%, 120%, 125%, 130%, 135%, 140%, 145% or 150%. Scales every browser-chrome text (tab titles, URL bar, menus, panels, popups); web pages are untouched. 120–150% suits a 2560×1600 display running at scale 1. Works without the script. |
-| `m3e.dismiss-startup-urlbar` | open windows on the most recent real tab instead of an empty New Tab / focused URL bar (default on; needs the script; inactive when a floating-search behaviour is chosen) |
+| `m3e.dismiss-startup-urlbar` | start on an empty New Tab with the URL/search field hidden until you interact or open a page (default on; needs the script; inactive when a floating-search behaviour is chosen) |
 | `m3e.scheme` | light/dark: follow the colour source (default), the system, or force one |
 | `m3e.palette` | set by the picker: a preset, your own, or empty for automatic |
 | `m3e.radius` | corners of every component, 0 to 1.5 (default 1) |

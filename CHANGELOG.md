@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.1 — 2026-12-31
+
+### Changed
+
+- **Startup goes back to an empty page — without the search field:** 1.5.0 opened the most
+  recently used real tab when the session was saved on an empty New Tab. That is reverted:
+  the window now stays on the empty New Tab, and `m3e.uc.js` marks it with
+  `m3e-startup-empty` while that startup tab is blank. CSS hides `#urlbar-container` and
+  the `#zen-overflow-extensions-list` strip (which would otherwise show a lone extension
+  icon) until any real user input (click, key, scroll, touch) or a non-blank tab/page is
+  selected. The startup state is re-checked while session restore settles (so an initial
+  real tab that is replaced by the saved New Tab is still handled), and a late tab change
+  clears it through `TabSelect`. The URL-bar focus guard still dismisses a URL bar Zen
+  focuses on its own during startup.
+- **`m3e.dismiss-startup-urlbar` description** updated to match.
+
 ## 1.5.0 — 2026-12-31
 
 **Caelestia fork.** [JASSIM-ALHUMAID/caelestia-m3e](https://github.com/JASSIM-ALHUMAID/caelestia-m3e),

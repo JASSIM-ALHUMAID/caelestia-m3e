@@ -97,7 +97,7 @@
   {
     "type": "checkbox",
     "property": "m3e.dismiss-startup-urlbar",
-    "label": "Open windows on the page, not on an empty New Tab / focused search field: open the most recent real tab at startup (needs the mod's script)",
+    "label": "Start an empty window without the URL/search field: stay on the empty New Tab and hide the URL bar until you interact or open a page (needs the mod's script)",
     "defaultValue": true
   },
   {
