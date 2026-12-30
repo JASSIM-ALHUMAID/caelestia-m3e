@@ -32,6 +32,10 @@ based on upstream zen-m3e 1.3.2 plus its unreleased compact-sidebar and menu-tin
 
 ### Changed
 
+- **Floating search is off by default:** `zen.urlbar.behavior` now defaults to `default`
+  (*Never — stay in the address bar*) instead of `floating-on-type`, so opening a window no
+  longer pops the floating search overlay. The Sine preference *Floating search* still
+  offers all three behaviours. Existing profiles: set it there or in `about:config`.
 - **Unloaded tabs are black & white blocks:** pending tabs no longer use the palette. Their
   row is a neutral black in dark mode / white in light mode, the label is neutral, and the
   favicon turns grayscale; the selected tab is unaffected. `m3e.dim-unloaded` now fades them

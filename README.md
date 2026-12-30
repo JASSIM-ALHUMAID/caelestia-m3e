@@ -41,6 +41,11 @@ Colour source order (`m3e.colour-source = auto`, the default): the palette picke
 `scheme.json`**, then Quickshell's `colors.json` / matugen's `colors.css`, then the built-in
 palette.
 
+**Floating search is off by default in this fork** (`zen.urlbar.behavior = default`), so
+opening a window doesn't pop the floating search overlay; the address bar stays docked in
+the sidebar. Pick *On shortcuts and new tabs* or *Always* under *Floating search* in Sine's
+settings if you want the overlay back.
+
 ## Requirements
 
 | | |
@@ -216,7 +221,7 @@ All in **Settings → Sine → Caelestia M3 Expressive**.
 | `m3e.compact-solid` | solid compact sidebar instead of blurring the page under it (off by default) |
 | `m3e.menu-tint` | menu tint: nearly solid (default), 85, 75 or 65% |
 | `m3e.compact-tint` | compact sidebar tint: 30, 45, 60 (default), 75 or 90% |
-| `zen.urlbar.behavior` | when search floats: on shortcuts and new tabs (Zen's default), always (also when clicking the address bar), or never |
+| `zen.urlbar.behavior` | floating search: `default` = never, stay in the address bar (**this fork's default** — the window opens without the floating search overlay); `floating-on-type` = on shortcuts and new tabs (Zen's default); `float` = always, also when clicking the address bar |
 | `m3e.search-dim-background` | replace the default search blur with a 28% dim layer |
 | `m3e.search-show-suggestions` | show Zen's suggestions immediately on open and after clearing the field (off by default) |
 | `m3e.page-radius` | page corner radius (0–32 px); keep it ≤ your WM's corner radius minus the gap |

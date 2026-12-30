@@ -77,7 +77,7 @@
     "type": "dropdown",
     "property": "zen.urlbar.behavior",
     "label": "Floating search",
-    "defaultValue": "floating-on-type",
+    "defaultValue": "default",
     "placeholder": false,
     "options": [
       {
