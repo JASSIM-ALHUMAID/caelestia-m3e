@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.2 — 2026-12-31
+
+### Fixed
+
+- **Extension button no longer ends up in a lonely overflow row:** 1.5.1 hid the startup
+  URL bar with `display: none`; that made Zen's URL-bar overflow check think the bar had
+  no room and move the extension button (uBlock) out of the address bar into
+  `#zen-overflow-extensions-list`, where it showed as a lone shield under the URL bar.
+  The startup state now hides `#urlbar-container` with `opacity: 0` +
+  `pointer-events: none` (keeping its width/layout; `visibility: hidden` left child icons
+  visible), so the button stays in the address bar without ghost icons and returns to its
+  normal place as soon as the bar reappears.
+
 ## 1.5.1 — 2026-12-31
 
 ### Changed
