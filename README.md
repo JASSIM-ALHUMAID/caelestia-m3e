@@ -159,6 +159,9 @@ All of upstream zen-m3e's Material 3 Expressive interface, with Caelestia colour
   palette, light/dark mode and glass; selected text on websites gets a primary tint.
 - **Motion**: springs on shape and position, selection pops, folders dealing in, context
   menus growing from the click; reduced motion honoured; no shadows — surfaces separate by tone.
+- **Unloaded tabs** are neutral black (dark) / white (light) blocks with grayscale favicons,
+  so they stand apart from the palette-coloured loaded tabs. Audio-playing **essentials**
+  get a larger 22 px playing/muted badge on the favicon's corner.
 - **Pick your own look** in *Palettes and corners*: 51 built-in palettes, light/dark, corner
   radius, custom palettes from a colour or JSON. *Automatic* returns to Caelestia / the
   colour source.
@@ -218,7 +221,7 @@ All in **Settings → Sine → Caelestia M3 Expressive**.
 | `m3e.media-expanded` | always show the full media card |
 | `m3e.essentials.width` / `.gap` / `.no-grow` / `.transparent` | essentials tiles |
 | `m3e.favicon-size` | 16 / 18 / 20 px (default 20) |
-| `m3e.dim-unloaded` | dim tabs that aren't loaded yet |
+| `m3e.dim-unloaded` | fade unloaded tabs further — unloaded tabs are already black & white blocks (neutral row, grayscale favicon) |
 | `m3e.show-sidebar-scrollbar` | bring the scrollbar back |
 | `m3e.system-font`, `m3e.reduced-motion` | system font; no springs |
 

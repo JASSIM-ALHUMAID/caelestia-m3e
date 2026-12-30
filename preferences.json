@@ -401,7 +401,7 @@
   {
     "type": "checkbox",
     "property": "m3e.dim-unloaded",
-    "label": "Dim unloaded tabs"
+    "label": "Fade unloaded tabs further (unloaded tabs are black & white by default)"
   },
   {
     "type": "checkbox",

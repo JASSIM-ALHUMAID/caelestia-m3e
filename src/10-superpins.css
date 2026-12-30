@@ -60,7 +60,7 @@
   height: var(--m3e-favicon, 20px) !important;
 }
 
-/* Audio badge (collapsed sidebar, essentials): a small circle on the favicon's corner.
+/* Audio badge (collapsed sidebar, essentials): a circle on the favicon's corner.
    Playing is primary; muted / blocked are the inverse surface, so both read on any row. */
 #tabbrowser-tabs .tabbrowser-tab .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
   box-sizing: border-box !important;
@@ -86,6 +86,16 @@
     scale: 0.95;
   }
 }
+
+/* Essentials tiles get a larger audio badge (22px instead of 16px): at tile size the
+   small one was hard to read. Same centre on the favicon's top-right corner. */
+#tabbrowser-tabs .tabbrowser-tab[zen-essential] .tab-icon-overlay:not([crashed]):is([soundplaying], [muted], [activemedia-blocked]) {
+  width: 22px !important;
+  height: 22px !important;
+  padding: 4px !important;
+  top: -9px !important;
+  inset-inline-end: -9px !important;
+}
 #tabbrowser-tabs .tabbrowser-tab .tab-throbber {
   transform: scale(calc(var(--m3e-favicon, 20px) / 16px));
 }
@@ -99,10 +109,46 @@
 /* Sidebar scrollbar: hidden by m3e.uc.js (it lives in a shadow tree); the edge fade
    already shows there is more. m3e.show-sidebar-scrollbar brings it back. */
 
-/* ---------- Unloaded tabs ---------- */
+/* ---------- Unloaded tabs: black & white ---------- */
+/* Pending tabs drop the palette: the row is a neutral black (dark mode) / white (light
+   mode) block, the label is neutral, and the favicon is grayscale. Loaded tabs therefore
+   keep the only colour in the list. The optional m3e.dim-unloaded pref fades them more. */
+#navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected], [zen-essential]) {
+  & > .tab-stack > .tab-background {
+    background: light-dark(#f1f1f1, #0b0b0b) !important;
+  }
+  &:hover > .tab-stack > .tab-background {
+    background: light-dark(#e3e3e3, #1b1b1b) !important;
+  }
+  & .tab-label {
+    color: light-dark(rgb(0 0 0 / 55%), rgb(255 255 255 / 55%)) !important;
+  }
+  &:hover .tab-label {
+    color: light-dark(rgb(0 0 0 / 80%), rgb(255 255 255 / 80%)) !important;
+  }
+  & .zen-tab-sublabel {
+    color: light-dark(rgb(0 0 0 / 45%), rgb(255 255 255 / 45%)) !important;
+    opacity: 1 !important;
+  }
+  & .tab-icon-image {
+    filter: grayscale(1) !important;
+    opacity: 0.55 !important;
+    transition: filter var(--m3e-d-effects) var(--m3e-effects), opacity var(--m3e-d-effects) var(--m3e-effects) !important;
+  }
+  &:hover .tab-icon-image {
+    opacity: 0.8 !important;
+  }
+  & .tab-close-button {
+    color: light-dark(rgb(0 0 0 / 55%), rgb(255 255 255 / 55%)) !important;
+  }
+}
 @media -moz-pref("m3e.dim-unloaded") {
-  #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected]) :is(.tab-icon-image, .tab-label) {
-    opacity: 0.55;
-    transition: opacity var(--m3e-d-effects) var(--m3e-effects);
+  #navigator-toolbox #tabbrowser-tabs .tabbrowser-tab[pending]:not([selected], [zen-essential]) {
+    & .tab-icon-image {
+      opacity: 0.3 !important;
+    }
+    & .tab-label {
+      color: light-dark(rgb(0 0 0 / 32%), rgb(255 255 255 / 32%)) !important;
+    }
   }
 }
